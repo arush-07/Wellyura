@@ -2,7 +2,7 @@
 
 import { FormEvent, useState } from "react";
 
-const CONTACT_EMAIL = "contact@wellyura.com";
+const CONTACT_EMAIL = "connect@wellyura.com";
 
 export function ContactForm() {
   const [status, setStatus] = useState("");
@@ -70,3 +70,4 @@ export function ContactForm() {
     </form>
   );
 }
+
