@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
 import { AccommodationFilterList } from "@/components/accommodation-filter-list";
 import { accommodations } from "@/lib/accommodations";
@@ -76,6 +77,34 @@ export default async function AccommodationPage({
           stays={accommodations}
           initialQuery={initialQuery}
         />
+      </section>
+
+      <section className="section shell">
+        <div className="personalised-accommodation-cta">
+          <div>
+            <span className="eyebrow">
+              Personalised search
+            </span>
+
+            <h2>
+              Can&apos;t find the right stay?
+            </h2>
+
+            <p>
+              Tell us the location, budget and kind of
+              accommodation you need. Our accommodation
+              team can explore suitable options beyond
+              the properties currently listed.
+            </p>
+          </div>
+
+          <Link
+            href="/accommodation/personalised-search"
+            className="button button-dark"
+          >
+            Request a personalised search
+          </Link>
+        </div>
       </section>
     </>
   );

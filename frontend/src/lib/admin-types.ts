@@ -42,6 +42,28 @@ export type AdminHousingInquiryRow = {
   updated_at: string;
 };
 
+export type AdminPersonalisedHousingRequestRow = {
+  request_id: string;
+  user_id: string;
+  user_email: string | null;
+  student_name: string;
+  preferred_location: string;
+  university: string | null;
+  budget_amount: number | null;
+  budget_currency: string;
+  budget_period: string;
+  move_in_date: string | null;
+  stay_length: string | null;
+  accommodation_type: string | null;
+  gender_preference: string | null;
+  requirements: string;
+  consent_to_contact: boolean;
+  status: string;
+  created_at: string;
+  updated_at: string;
+};
+
+
 export type AdminReviewRow = {
   review_id: string;
   user_id: string | null;

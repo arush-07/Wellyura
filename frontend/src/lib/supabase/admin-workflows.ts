@@ -68,6 +68,27 @@ export async function setHousingInquiryStatus(
   }
 }
 
+export async function setPersonalisedHousingRequestStatus(
+  requestId: string,
+  status: string,
+) {
+  const supabase =
+    await requireAdminClient();
+
+  const { error } = await supabase.rpc(
+    "admin_set_personalised_housing_request_status",
+    {
+      p_request_id: requestId,
+      p_status: status,
+    },
+  );
+
+  if (error) {
+    throw error;
+  }
+}
+
+
 export async function deleteAdminReview(
   reviewId: string,
 ) {

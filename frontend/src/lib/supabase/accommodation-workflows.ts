@@ -74,6 +74,64 @@ export async function submitHousingInquiry(
   return String(data);
 }
 
+export async function submitPersonalisedHousingRequest(
+  values: {
+    preferredLocation: string;
+    university: string;
+    budgetAmount: string;
+    budgetCurrency: string;
+    budgetPeriod: string;
+    moveInDate: string;
+    stayLength: string;
+    accommodationType: string;
+    genderPreference: string;
+    requirements: string;
+    consentToContact: boolean;
+  },
+) {
+  const supabase =
+    await requireAuthenticatedClient();
+
+  const budgetAmount =
+    values.budgetAmount.trim() === ""
+      ? null
+      : Number(values.budgetAmount);
+
+  const { data, error } = await supabase.rpc(
+    "submit_personalised_housing_request",
+    {
+      p_preferred_location:
+        values.preferredLocation.trim(),
+      p_university:
+        values.university.trim() || null,
+      p_budget_amount: budgetAmount,
+      p_budget_currency:
+        values.budgetCurrency,
+      p_budget_period:
+        values.budgetPeriod,
+      p_move_in_date:
+        values.moveInDate || null,
+      p_stay_length:
+        values.stayLength.trim() || null,
+      p_accommodation_type:
+        values.accommodationType || null,
+      p_gender_preference:
+        values.genderPreference || null,
+      p_requirements:
+        values.requirements.trim(),
+      p_consent_to_contact:
+        values.consentToContact,
+    },
+  );
+
+  if (error) {
+    throw error;
+  }
+
+  return String(data);
+}
+
+
 export async function submitAccommodationReview(
   accommodationKey: string,
   rating: number,

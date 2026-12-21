@@ -27,6 +27,10 @@ import {
 } from "@/components/admin-housing-panel";
 
 import {
+  AdminPersonalisedHousingPanel,
+} from "@/components/admin-personalised-housing-panel";
+
+import {
   AdminReviewsPanel,
 } from "@/components/admin-reviews-panel";
 
@@ -37,6 +41,7 @@ import {
 import type {
   AdminAnnouncementRow,
   AdminHousingInquiryRow,
+  AdminPersonalisedHousingRequestRow,
   AdminMetrics,
   AdminReviewRow,
   AdminUserRow,
@@ -108,6 +113,7 @@ export default async function AdminPage() {
     metricsResult,
     usersResult,
     inquiriesResult,
+    personalisedRequestsResult,
     reviewsResult,
     announcementsResult,
   ] = await Promise.all([
@@ -124,6 +130,10 @@ export default async function AdminPage() {
     ),
 
     supabase.rpc(
+      "admin_list_personalised_housing_requests",
+    ),
+
+    supabase.rpc(
       "admin_list_accommodation_reviews",
     ),
 
@@ -136,6 +146,7 @@ export default async function AdminPage() {
     metricsResult.error ??
     usersResult.error ??
     inquiriesResult.error ??
+    personalisedRequestsResult.error ??
     reviewsResult.error ??
     announcementsResult.error;
 
@@ -160,6 +171,10 @@ export default async function AdminPage() {
   const inquiries =
     (inquiriesResult.data ??
       []) as unknown as AdminHousingInquiryRow[];
+
+  const personalisedRequests =
+    (personalisedRequestsResult.data ??
+      []) as unknown as AdminPersonalisedHousingRequestRow[];
 
   const reviews =
     (reviewsResult.data ??
@@ -272,6 +287,12 @@ export default async function AdminPage() {
 
         <AdminHousingPanel
           initialInquiries={inquiries}
+        />
+
+        <AdminPersonalisedHousingPanel
+          initialRequests={
+            personalisedRequests
+          }
         />
 
         <AdminReviewsPanel
