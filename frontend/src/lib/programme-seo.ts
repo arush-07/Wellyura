@@ -87,11 +87,19 @@ export function isClearlyNonProgrammeName(name: string) {
     /\bfind jobs within\b/i,
     /\bprogram tuition only\b/i,
     /\btotal \(with living costs\)\b/i,
-    /^\d+(?:[.\-?]\d+)?\s*years?\s+full-time/i,
-    /^\d+(?:[.\-?]\d+)?\s*years?\s*\([^)]*\)\s*\|/i,
-    /^\d+(?:[.\-?]\d+)?-year programme\s*\(/i,
-    /^\d+(?:[.\-?]\d+)?\s*years?\s*\([^)]*\)\s*$/i,
-    /^\d+(?:[.\-?]\d+)?\s*years?\s*\|\s*full-time/i,
+
+    /* Duration / delivery text accidentally imported as programme names */
+    /^\d+(?:\.\d+)?(?:\s*[-??]\s*\d+(?:\.\d+)?)?\s*years?\s+full-time/i,
+    /^\d+(?:\.\d+)?(?:\s*[-??]\s*\d+(?:\.\d+)?)?\s*years?\s*\([^)]*\)\s*\|/i,
+    /^\d+(?:\.\d+)?(?:\s*[-??]\s*\d+(?:\.\d+)?)?-year programme\s*\(/i,
+    /^\d+(?:\.\d+)?(?:\s*[-??]\s*\d+(?:\.\d+)?)?\s*years?\s*\([^)]*\)\s*$/i,
+    /^\d+(?:\.\d+)?(?:\s*[-??]\s*\d+(?:\.\d+)?)?\s*years?\s*\|\s*full-time/i,
+
+    /* Other obvious metadata fragments */
+    /^duration\s*[:\-]/i,
+    /^study mode\s*[:\-]/i,
+    /^delivery mode\s*[:\-]/i,
+    /^tuition(?: fee)?\s*[:\-]/i,
   ];
 
   return badPatterns.some((pattern) =>
