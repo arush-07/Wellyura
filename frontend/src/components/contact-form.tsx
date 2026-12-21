@@ -1,59 +1,191 @@
-﻿"use client";
+"use client";
 
-import { FormEvent, useState } from "react";
+import {
+  FormEvent,
+  useState,
+} from "react";
 
-const CONTACT_EMAIL = "connect@wellyura.com";
+import {
+  createClient,
+} from "@/lib/supabase/client";
+
+function errorMessage(error: unknown) {
+  if (
+    typeof error === "object" &&
+    error !== null &&
+    "message" in error
+  ) {
+    return String(
+      (error as {
+        message: unknown;
+      }).message,
+    );
+  }
+
+  return "We could not send your enquiry. Please try again.";
+}
 
 export function ContactForm() {
-  const [status, setStatus] = useState("");
+  const [status, setStatus] =
+    useState("");
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  const [submitting, setSubmitting] =
+    useState(false);
+
+  async function handleSubmit(
+    event: FormEvent<HTMLFormElement>,
+  ) {
     event.preventDefault();
 
-    const form = new FormData(event.currentTarget);
+    const formElement =
+      event.currentTarget;
 
-    const name = String(form.get("name") || "");
-    const email = String(form.get("email") || "");
-    const topic = String(form.get("topic") || "");
-    const message = String(form.get("message") || "");
+    const form =
+      new FormData(formElement);
 
-    const subject = encodeURIComponent(`Wellyura enquiry - ${topic}`);
+    setSubmitting(true);
+    setStatus("");
 
-    const body = encodeURIComponent(
-      `Name: ${name}\nEmail: ${email}\nTopic: ${topic}\n\nMessage:\n${message}`,
-    );
+    try {
+      const supabase =
+        createClient();
 
-    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+      const {
+        data,
+        error,
+      } =
+        await supabase.functions.invoke(
+          "send-enquiry-email",
+          {
+            body: {
+              kind: "contact",
+              submission_id:
+                crypto.randomUUID(),
+              name: String(
+                form.get("name") || "",
+              ),
+              email: String(
+                form.get("email") || "",
+              ),
+              topic: String(
+                form.get("topic") || "",
+              ),
+              message: String(
+                form.get("message") || "",
+              ),
+              company: String(
+                form.get("company") || "",
+              ),
+            },
+          },
+        );
 
-    setStatus("Opening your email app...");
+      if (error) {
+        throw error;
+      }
+
+      if (data?.error) {
+        throw new Error(
+          String(data.error),
+        );
+      }
+
+      setStatus(
+        "Thanks - your enquiry has been sent to Wellyura.",
+      );
+
+      formElement.reset();
+    } catch (error) {
+      console.error(
+        "Could not send contact enquiry:",
+        error,
+      );
+
+      setStatus(
+        errorMessage(error),
+      );
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   return (
-    <form className="contact-form" onSubmit={handleSubmit}>
+    <form
+      className="contact-form"
+      onSubmit={handleSubmit}
+    >
+      <input
+        name="company"
+        type="text"
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        style={{
+          position: "absolute",
+          left: "-10000px",
+        }}
+      />
+
       <label>
         <span>Name</span>
-        <input name="name" type="text" placeholder="Your name" required />
+
+        <input
+          name="name"
+          type="text"
+          placeholder="Your name"
+          required
+        />
       </label>
 
       <label>
         <span>Email</span>
-        <input name="email" type="email" placeholder="you@example.com" required />
+
+        <input
+          name="email"
+          type="email"
+          placeholder="you@example.com"
+          required
+        />
       </label>
 
       <label>
-        <span>What can we help with?</span>
-        <select name="topic" defaultValue="General enquiry">
-          <option>General enquiry</option>
-          <option>Student support</option>
-          <option>Data correction</option>
-          <option>University partnership</option>
-          <option>Accommodation enquiry</option>
-          <option>Collaboration</option>
+        <span>
+          What can we help with?
+        </span>
+
+        <select
+          name="topic"
+          defaultValue="General enquiry"
+        >
+          <option>
+            General enquiry
+          </option>
+
+          <option>
+            Student support
+          </option>
+
+          <option>
+            Data correction
+          </option>
+
+          <option>
+            University partnership
+          </option>
+
+          <option>
+            Accommodation enquiry
+          </option>
+
+          <option>
+            Collaboration
+          </option>
         </select>
       </label>
 
       <label>
         <span>Message</span>
+
         <textarea
           name="message"
           placeholder="Tell us a little about your request"
@@ -62,12 +194,21 @@ export function ContactForm() {
         />
       </label>
 
-      <button className="button button-dark" type="submit">
-        Send enquiry
+      <button
+        className="button button-dark"
+        type="submit"
+        disabled={submitting}
+      >
+        {submitting
+          ? "Sending..."
+          : "Send enquiry"}
       </button>
 
-      {status && <p className="form-message">{status}</p>}
+      {status && (
+        <p className="form-message">
+          {status}
+        </p>
+      )}
     </form>
   );
 }
-

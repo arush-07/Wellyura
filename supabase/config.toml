@@ -423,3 +423,9 @@ entrypoint = "./functions/send-alert-emails/index.ts"
 # Specifies static files to be bundled with the function. Supports glob patterns.
 # For example, if you want to serve static HTML pages in your function:
 # static_files = [ "./functions/send-alert-emails/*.html" ]
+
+[functions.send-enquiry-email]
+enabled = true
+verify_jwt = false
+import_map = "./functions/send-enquiry-email/deno.json"
+entrypoint = "./functions/send-enquiry-email/index.ts"

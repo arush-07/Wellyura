@@ -6,6 +6,7 @@ import {
 } from "react";
 
 import {
+  notifyPersonalisedHousingRequest,
   submitPersonalisedHousingRequest,
 } from "@/lib/supabase/accommodation-workflows";
 
@@ -91,6 +92,17 @@ export function PersonalisedHousingRequestForm({
           consentToContact:
             form.get("consentToContact") === "on",
         });
+
+      try {
+        await notifyPersonalisedHousingRequest(
+          requestId,
+        );
+      } catch (notificationError) {
+        console.error(
+          "Personalised housing email notification failed:",
+          notificationError,
+        );
+      }
 
       setSubmittedId(requestId);
       setMessage(

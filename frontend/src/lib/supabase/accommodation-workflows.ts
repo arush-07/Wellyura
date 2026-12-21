@@ -132,6 +132,37 @@ export async function submitPersonalisedHousingRequest(
 }
 
 
+export async function notifyPersonalisedHousingRequest(
+  requestId: string,
+) {
+  const supabase =
+    await requireAuthenticatedClient();
+
+  const { data, error } =
+    await supabase.functions.invoke(
+      "send-enquiry-email",
+      {
+        body: {
+          kind: "personalised_housing",
+          request_id: requestId,
+        },
+      },
+    );
+
+  if (error) {
+    throw error;
+  }
+
+  if (data?.error) {
+    throw new Error(
+      String(data.error),
+    );
+  }
+
+  return data;
+}
+
+
 export async function submitAccommodationReview(
   accommodationKey: string,
   rating: number,
