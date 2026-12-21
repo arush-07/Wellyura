@@ -96,6 +96,7 @@ export function isClearlyNonProgrammeName(name: string) {
     /^\d+(?:\.\d+)?(?:\s*[-??]\s*\d+(?:\.\d+)?)?\s*years?\s*\|\s*full-time/i,
 
     /* Other obvious metadata fragments */
+    /^\d[\s\S]*\byears?\b[\s\S]*\b(full-time|on-campus|delivery|months?|credits?|tuition)\b/i,
     /^duration\s*[:\-]/i,
     /^study mode\s*[:\-]/i,
     /^delivery mode\s*[:\-]/i,
