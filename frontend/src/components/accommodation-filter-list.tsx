@@ -26,6 +26,7 @@ type AccommodationItem = {
 
 type AccommodationFilterListProps = {
   stays: AccommodationItem[];
+  initialQuery?: string;
 };
 
 const ACCOMMODATION_TYPES = [
@@ -47,9 +48,12 @@ function getGenderLabel(policy: string) {
 
 export function AccommodationFilterList({
   stays,
+  initialQuery = "",
 }: AccommodationFilterListProps) {
   const router = useRouter();
   const supabase = useMemo(() => createClient(), []);
+  const [searchQuery, setSearchQuery] =
+    useState(initialQuery);
   const [selectedCountry, setSelectedCountry] = useState("");
   const [selectedCity, setSelectedCity] = useState("");
   const [selectedType, setSelectedType] = useState("");
@@ -78,26 +82,55 @@ export function AccommodationFilterList({
   );
 
   const filteredStays = useMemo(
-    () =>
-      stays.filter((stay) => {
+    () => {
+      const normalizedQuery =
+        searchQuery.trim().toLowerCase();
+
+      return stays.filter((stay) => {
+        const searchableText = [
+          stay.name,
+          stay.city,
+          stay.country,
+          stay.type,
+          stay.genderPolicy,
+          stay.description,
+          stay.commute,
+          ...stay.amenities,
+        ]
+          .join(" ")
+          .toLowerCase();
+
+        const queryMatches =
+          !normalizedQuery ||
+          searchableText.includes(normalizedQuery);
+
         const countryMatches =
-          !selectedCountry || stay.country === selectedCountry;
+          !selectedCountry ||
+          stay.country === selectedCountry;
 
-        const cityMatches = !selectedCity || stay.city === selectedCity;
+        const cityMatches =
+          !selectedCity ||
+          stay.city === selectedCity;
 
-        const typeMatches = !selectedType || stay.type === selectedType;
+        const typeMatches =
+          !selectedType ||
+          stay.type === selectedType;
 
         const genderMatches =
-          !selectedGender || stay.genderPolicy === selectedGender;
+          !selectedGender ||
+          stay.genderPolicy === selectedGender;
 
         return (
+          queryMatches &&
           countryMatches &&
           cityMatches &&
           typeMatches &&
           genderMatches
         );
-      }),
+      });
+    },
     [
+      searchQuery,
       selectedCountry,
       selectedCity,
       selectedType,
@@ -107,10 +140,14 @@ export function AccommodationFilterList({
   );
 
   function clearFilters() {
+    setSearchQuery("");
     setSelectedCountry("");
     setSelectedCity("");
     setSelectedType("");
     setSelectedGender("");
+    router.replace("/accommodation", {
+      scroll: false,
+    });
   }
 
   async function openStay(stay: AccommodationItem) {
@@ -138,6 +175,18 @@ export function AccommodationFilterList({
       </div>
 
       <div className="accommodation-filter-controls">
+        <label className="accommodation-search-field">
+          <span>Search</span>
+          <input
+            type="search"
+            value={searchQuery}
+            onChange={(event) =>
+              setSearchQuery(event.target.value)
+            }
+            placeholder="Search city, property or university"
+            aria-label="Search accommodation"
+          />
+        </label>
         <label>
           <span>Country</span>
           <select

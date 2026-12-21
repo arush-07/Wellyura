@@ -1,4 +1,5 @@
 import { HomeStructuredData } from "@/components/home-structured-data";
+import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -11,6 +12,7 @@ import {
   Handshake,
   Landmark,
   Map,
+  MapPin,
   Search,
   ShieldCheck,
   Sparkles,
@@ -21,69 +23,205 @@ import { CountryFlag } from "@/components/country-flag";
 import { ProgrammeCard } from "@/components/programme-card";
 import { SectionHeading } from "@/components/section-heading";
 import { UniversityCard } from "@/components/university-card";
-import { countries, subjects, topProgrammes, topUniversities } from "@/lib/catalog";
+import { accommodations } from "@/lib/accommodations";
+import { formatAccommodationPrice } from "@/lib/accommodation-pricing";
+import { shouldIndexProgramme } from "@/lib/programme-seo";
+import {
+  countries,
+  topProgrammes,
+  topUniversities,
+} from "@/lib/catalog";
 
 const journey = [
-  { icon: Compass, number: "01", title: "Discover", copy: "Start with a subject, destination, budget or simply an ambition." },
-  { icon: BookMarked, number: "02", title: "Shortlist", copy: "Collect universities and programmes into a plan that makes sense." },
-  { icon: GitCompareArrows, number: "03", title: "Compare", copy: "See the key differences in tuition context, intakes, requirements and location." },
-  { icon: GraduationCap, number: "04", title: "Move forward", copy: "Turn research into a practical timeline for your next step." },
+  {
+    icon: Compass,
+    number: "01",
+    title: "Find your area",
+    copy: "Start with your university, city or study destination and explore places that fit where you need to be.",
+  },
+  {
+    icon: GitCompareArrows,
+    number: "02",
+    title: "Compare stays",
+    copy: "Look at location, price, accommodation type and the practical details that shape everyday student life.",
+  },
+  {
+    icon: BookMarked,
+    number: "03",
+    title: "Save & enquire",
+    copy: "Keep your strongest accommodation options together and enquire when you are ready to know more.",
+  },
+  {
+    icon: GraduationCap,
+    number: "04",
+    title: "Plan your move",
+    copy: "Use university, programme and destination context to turn your housing choice into a confident move.",
+  },
 ];
 
 export default function HomePage() {
   const featuredUniversities = topUniversities(6);
-  const featuredProgrammes = topProgrammes(6);
+  const featuredProgrammes = topProgrammes(30)
+    .filter((programme) =>
+      shouldIndexProgramme(programme.slug, programme.name),
+    )
+    .slice(0, 6);
+  const featuredAccommodations = accommodations.slice(0, 4);
 
   return (
     <>
       <HomeStructuredData />
+
       <section className="hero-section">
         <div className="hero-grid shell">
           <div className="hero-copy">
-            <span className="eyebrow">Global study decisions, made clearer</span>
-            <h1>Study abroad.<br /><em>Made clearer.</em></h1>
+            <span className="eyebrow">
+              Student accommodation, made simpler
+            </span>
+
+            <h1>
+              Find your student
+              <br />
+              <em>home abroad.</em>
+            </h1>
+
             <p>
-              Explore universities, compare programmes and study destinations, find student accommodation, and turn your study-abroad research into one clear plan.
+              Explore student accommodation near universities,
+              compare locations and costs, and find a place that
+              fits the way you want to study and live.
             </p>
-            <form className="hero-search" action="/discover">
+
+            <form
+              className="hero-search"
+              action="/accommodation"
+            >
               <Search size={21} />
-              <input name="q" aria-label="Search universities and programmes" placeholder="Search a course, university or destination" />
-              <button type="submit">Explore <ArrowRight size={18} /></button>
+
+              <input
+                name="q"
+                aria-label="Search student accommodation"
+                placeholder="Search accommodation by city, university or area"
+              />
+
+              <button type="submit">
+                Find stays
+                <ArrowRight size={18} />
+              </button>
             </form>
+
             <div className="hero-suggestions">
-              <span>Popular now</span>
-              {subjects.slice(0, 4).map((subject) => (
-                <Link key={subject.slug} href={`/programmes?subject=${encodeURIComponent(subject.name)}`}>{subject.name}</Link>
-              ))}
+              <span>Start exploring</span>
+
+              <Link href="/accommodation">
+                Browse all stays
+              </Link>
+
+              <Link href="/countries/united-kingdom">
+                United Kingdom
+              </Link>
+
+              <Link href="/countries/canada">
+                Canada
+              </Link>
+
+              <Link href="/countries/australia">
+                Australia
+              </Link>
             </div>
           </div>
-          <div className="atlas-stage" aria-label="Global study discovery illustration">
+
+          <div
+            className="atlas-stage"
+            aria-label="Global student accommodation discovery illustration"
+          >
             <div className="atlas-orbit atlas-orbit-one" />
             <div className="atlas-orbit atlas-orbit-two" />
+
             <div className="atlas-globe">
-              <span className="atlas-coordinate">51.5072° N</span>
-              <strong>YOUR<br />NEXT<br />PLACE</strong>
-              <span className="atlas-coordinate atlas-coordinate-bottom">0.1276° W</span>
+              <span className="atlas-coordinate">
+                51.5072? N
+              </span>
+
+              <strong>
+                YOUR
+                <br />
+                NEXT
+                <br />
+                HOME
+              </strong>
+
+              <span className="atlas-coordinate atlas-coordinate-bottom">
+                0.1276? W
+              </span>
             </div>
+
             <div className="floating-card floating-card-one">
-              <CountryFlag code="GB" name="United Kingdom" className="floating-flag" /><div><strong>United Kingdom</strong><small>20 institutions</small></div>
+              <CountryFlag
+                code="GB"
+                name="United Kingdom"
+                className="floating-flag"
+              />
+
+              <div>
+                <strong>United Kingdom</strong>
+                <small>Explore student housing</small>
+              </div>
             </div>
+
             <div className="floating-card floating-card-two">
-              <CountryFlag code="CA" name="Canada" className="floating-flag" /><div><strong>Canada</strong><small>200 programmes</small></div>
+              <CountryFlag
+                code="CA"
+                name="Canada"
+                className="floating-flag"
+              />
+
+              <div>
+                <strong>Canada</strong>
+                <small>Housing near universities</small>
+              </div>
             </div>
+
             <div className="floating-card floating-card-three">
-              <Sparkles size={18} /><div><strong>Plan matched</strong><small>3 choices saved</small></div>
+              <Sparkles size={18} />
+
+              <div>
+                <strong>Stay shortlist</strong>
+                <small>Keep your best options together</small>
+              </div>
             </div>
-            <div className="atlas-stamp">W / 26</div>
+
+            <div className="atlas-stamp">
+              W / 26
+            </div>
           </div>
         </div>
-        <div className="hero-marquee" aria-label="Explore universities, programmes, accommodation, comparison and planning">
-          <div className="hero-marquee-track" aria-hidden="true">
+
+        <div
+          className="hero-marquee"
+          aria-label="Explore accommodation, destinations, universities, programmes and planning"
+        >
+          <div
+            className="hero-marquee-track"
+            aria-hidden="true"
+          >
             {[0, 1].map((group) => (
-              <div className="hero-marquee-group" key={group}>
+              <div
+                className="hero-marquee-group"
+                key={group}
+              >
                 {[0, 1].flatMap((cycle) =>
-                  ['Universities', 'Programmes', 'Accommodation', 'Compare', 'Plan'].map((item) => (
-                    <span key={`${group}-${cycle}-${item}`}>{item}</span>
+                  [
+                    "Accommodation",
+                    "Study cities",
+                    "Universities",
+                    "Programmes",
+                    "Plan your move",
+                  ].map((item) => (
+                    <span
+                      key={`${group}-${cycle}-${item}`}
+                    >
+                      {item}
+                    </span>
                   )),
                 )}
               </div>
@@ -92,72 +230,187 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="snapshot-section shell">
-        <div className="snapshot-intro">
-          <span className="eyebrow">One catalogue. More context.</span>
-          <h2>Research with the important details still attached.</h2>
-        </div>
-        <div className="snapshot-grid">
-          <div><Building2 size={22} /><strong>268</strong><span>Institutions migrated</span></div>
-          <div><GraduationCap size={22} /><strong>4,102</strong><span>Programmes indexed</span></div>
-          <div><Map size={22} /><strong>12</strong><span>Countries covered</span></div>
-          <div><BadgeDollarSign size={22} /><strong>1</strong><span>Connected planning workspace</span></div>
+      <section className="section shell home-accommodation-section">
+        <SectionHeading
+          eyebrow="Featured student accommodation"
+          title="Start with real places you could call home."
+          description="Explore student accommodation with pricing, location and commute context before connecting it to your university and study plans."
+          href="/accommodation"
+        />
+
+        <div className="accommodation-grid">
+          {featuredAccommodations.map((stay, index) => (
+            <Link
+              href={`/accommodation/${stay.slug}`}
+              className="accommodation-card-link"
+              key={stay.slug}
+            >
+              <article className="university-card accommodation-card">
+                <Image
+                  src={stay.images[0]}
+                  alt={stay.name}
+                  width={900}
+                  height={600}
+                  className="university-card-image"
+                  loading={index === 0 ? "eager" : "lazy"}
+                  sizes="(max-width: 860px) 100vw, 50vw"
+                />
+
+                <div className="university-card-content">
+                  <h3>{stay.name}</h3>
+
+                  <p className="accommodation-location">
+                    <MapPin size={15} />
+                    {stay.city}, {stay.country}
+                  </p>
+
+                  <p className="accommodation-price">
+                    {formatAccommodationPrice(
+                      stay.priceCad,
+                      stay.country,
+                    )}{" "}
+                    / {stay.billingPeriod}
+                  </p>
+
+                  <p>{stay.description}</p>
+
+                  <div className="accommodation-card-tags">
+                    <span>{stay.type}</span>
+                    <span className="gender-policy-pill">
+                      {stay.genderPolicy}
+                    </span>
+                  </div>
+                </div>
+              </article>
+            </Link>
+          ))}
         </div>
       </section>
 
       <section className="section shell">
         <SectionHeading
-          eyebrow="Browse the atlas"
-          title="Choose a destination. Keep the decision connected."
-          description="Each destination brings together institutions, programmes, cities, fees and funding notes in one place."
+          eyebrow="Housing across study destinations"
+          title="Choose where you will study. Explore where you could live."
+          description="Use destination context to understand the cities, universities and accommodation options that shape your student experience."
           href="/countries"
         />
+
         <div className="country-grid">
-          {countries.slice(0, 6).map((country, index) => <CountryCard country={country} index={index} key={country.slug} />)}
+          {countries
+            .slice(0, 6)
+            .map((country, index) => (
+              <CountryCard
+                country={country}
+                index={index}
+                key={country.slug}
+              />
+            ))}
         </div>
       </section>
 
       <section className="decision-section">
         <div className="shell decision-grid">
           <div className="decision-copy">
-            <span className="eyebrow eyebrow-light">The decision studio</span>
-            <h2>Not another heart icon.<br />A real shortlist.</h2>
-            <p>Group options, keep notes, compare meaningful differences and return to the exact point in your decision.</p>
-            <Link className="button button-lime" href="/workspace">Open your study plan <ArrowRight size={18} /></Link>
+            <span className="eyebrow eyebrow-light">
+              Your housing shortlist
+            </span>
+
+            <h2>
+              More than a saved property.
+              <br />
+              A place you can compare.
+            </h2>
+
+            <p>
+              Keep accommodation options together, compare
+              the practical differences and connect your
+              housing decision to your wider study plan.
+            </p>
+
+            <Link
+              className="button button-lime"
+              href="/workspace/housing"
+            >
+              Open your housing plan
+              <ArrowRight size={18} />
+            </Link>
           </div>
+
           <div className="decision-board">
-            <div className="board-top"><span>MY STUDY PLAN / FALL 2027</span><span>03 OPTIONS</span></div>
-            <div className="board-row board-header"><span>Choice</span><span>Tuition</span><span>Intake</span><span>Status</span></div>
-            <div className="board-row"><strong>University of Toronto</strong><span>CAD 61K</span><span>Sep</span><em>Target</em></div>
-            <div className="board-row"><strong>University of Melbourne</strong><span>CAD 44K</span><span>Feb</span><em>Explore</em></div>
-            <div className="board-row"><strong>Technical University of Munich</strong><span>Review</span><span>Oct</span><em>Saved</em></div>
-            <div className="board-note">Data shown here is interface demonstration content.</div>
+            <div className="board-top">
+              <span>MY HOUSING PLAN / 2027</span>
+              <span>03 OPTIONS</span>
+            </div>
+
+            <div className="board-row board-header">
+              <span>Stay</span>
+              <span>Cost</span>
+              <span>Area</span>
+              <span>Status</span>
+            </div>
+
+            <div className="board-row">
+              <strong>City student residence</strong>
+              <span>Compare</span>
+              <span>Central</span>
+              <em>Target</em>
+            </div>
+
+            <div className="board-row">
+              <strong>Campus studios</strong>
+              <span>Compare</span>
+              <span>Near campus</span>
+              <em>Explore</em>
+            </div>
+
+            <div className="board-row">
+              <strong>Shared student apartment</strong>
+              <span>Compare</span>
+              <span>City</span>
+              <em>Saved</em>
+            </div>
+
+            <div className="board-note">
+              Example interface content for housing planning.
+            </div>
           </div>
         </div>
       </section>
 
       <section className="section shell">
         <SectionHeading
-          eyebrow="University signals"
-          title="Start with institutions worth opening."
-          description="A first look at catalogue breadth, programme availability and funding notes—not an unexplained ranking score."
+          eyebrow="University context"
+          title="Know the university. Understand the neighbourhood around it."
+          description="University discovery now supports the housing decision: understand where you may study, then use that context to think about where you want to live."
           href="/universities"
         />
+
         <div className="university-grid">
-          {featuredUniversities.map((university) => <UniversityCard university={university} key={university.id} />)}
+          {featuredUniversities.map((university) => (
+            <UniversityCard
+              university={university}
+              key={university.id}
+            />
+          ))}
         </div>
       </section>
 
       <section className="programmes-section">
         <div className="shell">
           <SectionHeading
-            eyebrow="Programme-first discovery"
-            title="Because students study programmes—not logos."
-            description="Explore the course, level, location, requirements and fee context before choosing the institution around it."
+            eyebrow="Programme context"
+            title="Your course helps define where home should be."
+            description="Explore programme and campus context alongside accommodation so your academic choice and housing choice stay connected."
             href="/programmes"
           />
+
           <div className="programme-list">
-            {featuredProgrammes.map((programme) => <ProgrammeCard programme={programme} key={programme.id} />)}
+            {featuredProgrammes.map((programme) => (
+              <ProgrammeCard
+                programme={programme}
+                key={programme.id}
+              />
+            ))}
           </div>
         </div>
       </section>
@@ -165,30 +418,100 @@ export default function HomePage() {
       <section className="ecosystem-section">
         <div className="shell ecosystem-grid">
           <div className="ecosystem-copy">
-            <span className="eyebrow eyebrow-light">Student-first. Partner-ready.</span>
-            <h2>Built for ambitious students and the global ecosystem supporting them.</h2>
-            <p>Wellyura keeps the experience fresh and approachable for students while giving universities and education partners a credible, structured place to be discovered.</p>
-            <Link className="button button-lime" href="/contact">Connect with Wellyura <ArrowRight size={18} /></Link>
+            <span className="eyebrow eyebrow-light">
+              Housing-first. Student-centred.
+            </span>
+
+            <h2>
+              A student accommodation platform with the
+              study journey built around it.
+            </h2>
+
+            <p>
+              Wellyura helps students find a place to live
+              while keeping the universities, programmes,
+              destinations and planning tools that give that
+              housing decision useful context.
+            </p>
+
+            <Link
+              className="button button-lime"
+              href="/contact"
+            >
+              Connect with Wellyura
+              <ArrowRight size={18} />
+            </Link>
           </div>
+
           <div className="ecosystem-cards">
-            <article><UsersRound size={22} /><span>For students</span><strong>Clear choices, less noise.</strong><p>Search, compare and plan without jumping across dozens of tabs.</p></article>
-            <article><Landmark size={22} /><span>For institutions</span><strong>Profiles with real context.</strong><p>Present programmes, costs, funding and campus information consistently.</p></article>
-            <article><Handshake size={22} /><span>For partners</span><strong>Useful pathways, not banner clutter.</strong><p>Support students through trusted housing, guidance and opportunity connections.</p></article>
-            <article><ShieldCheck size={22} /><span>For everyone</span><strong>Transparency by design.</strong><p>Source status and verification context stay visible throughout the decision.</p></article>
+            <article>
+              <UsersRound size={22} />
+              <span>For students</span>
+              <strong>Find a place that fits.</strong>
+              <p>
+                Explore accommodation with useful study and
+                location context around every decision.
+              </p>
+            </article>
+
+            <article>
+              <Building2 size={22} />
+              <span>For housing partners</span>
+              <strong>Reach students with context.</strong>
+              <p>
+                Present accommodation in a student-focused
+                experience built around real study journeys.
+              </p>
+            </article>
+
+            <article>
+              <Landmark size={22} />
+              <span>For institutions</span>
+              <strong>Support the whole student move.</strong>
+              <p>
+                Help students connect university discovery
+                with the practical reality of where they live.
+              </p>
+            </article>
+
+            <article>
+              <ShieldCheck size={22} />
+              <span>For everyone</span>
+              <strong>Clearer decisions by design.</strong>
+              <p>
+                Keep housing and study information connected
+                instead of scattered across unrelated tabs.
+              </p>
+            </article>
           </div>
         </div>
       </section>
 
       <section className="section shell">
-        <SectionHeading eyebrow="A clearer route" title="From open tabs to an actual decision." />
+        <SectionHeading
+          eyebrow="A clearer move"
+          title="From finding a place to feeling ready to arrive."
+        />
+
         <div className="journey-grid">
-          {journey.map(({ icon: Icon, number, title, copy }) => (
-            <article key={number}>
-              <div><span>{number}</span><Icon size={24} /></div>
-              <h3>{title}</h3>
-              <p>{copy}</p>
-            </article>
-          ))}
+          {journey.map(
+            ({
+              icon: Icon,
+              number,
+              title,
+              copy,
+            }) => (
+              <article key={number}>
+                <div>
+                  <span>{number}</span>
+                  <Icon size={24} />
+                </div>
+
+                <h3>{title}</h3>
+                <p>{copy}</p>
+              </article>
+            ),
+          )}
         </div>
       </section>
     </>

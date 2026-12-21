@@ -5228,3 +5228,120 @@ html {
     opacity: 1 !important;
   }
 }
+
+
+/* Accommodation-first homepage typography refinement */
+.hero-section .hero-copy h1 {
+  font-size: clamp(3.8rem, 5.6vw, 6.1rem) !important;
+  line-height: 0.92 !important;
+  letter-spacing: -0.055em !important;
+  max-width: 760px !important;
+}
+
+.snapshot-section .snapshot-intro h2 {
+  font-size: clamp(2.2rem, 3.5vw, 3.7rem) !important;
+  line-height: 1 !important;
+  letter-spacing: -0.045em !important;
+  max-width: 620px !important;
+}
+
+.section-heading h2 {
+  font-size: clamp(2.5rem, 4vw, 4.2rem) !important;
+  line-height: 0.98 !important;
+  letter-spacing: -0.045em !important;
+  max-width: 850px !important;
+}
+
+.decision-copy h2,
+.ecosystem-copy h2 {
+  font-size: clamp(2.4rem, 3.8vw, 4rem) !important;
+  line-height: 0.98 !important;
+  letter-spacing: -0.045em !important;
+}
+
+@media (max-width: 760px) {
+  .hero-section .hero-copy h1 {
+    font-size: clamp(3rem, 13vw, 4.1rem) !important;
+    line-height: 0.93 !important;
+  }
+
+  .snapshot-section .snapshot-intro h2 {
+    font-size: clamp(2rem, 9vw, 2.8rem) !important;
+  }
+
+  .section-heading h2,
+  .decision-copy h2,
+  .ecosystem-copy h2 {
+    font-size: clamp(2.1rem, 9.5vw, 3rem) !important;
+    line-height: 1 !important;
+  }
+}
+
+
+/* Accommodation text search refinement */
+.accommodation-filter-controls
+  .accommodation-search-field {
+  min-width: 220px;
+}
+
+.accommodation-filter-controls
+  .accommodation-search-field input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+  outline: none;
+}
+
+.accommodation-filter-controls
+  .accommodation-search-field input:focus {
+  border-color: var(--blue);
+}
+
+@media (max-width: 760px) {
+  .accommodation-filter-controls
+    .accommodation-search-field {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+
+/* Homepage featured accommodation polish */
+.home-accommodation-section .university-card-image {
+  width: 100%;
+  height: 245px !important;
+  object-fit: cover;
+}
+
+.home-accommodation-section .university-card-content {
+  padding: 20px 22px 22px;
+}
+
+.home-accommodation-section .university-card-content > p:not(
+    .accommodation-location
+  ):not(.accommodation-price) {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  line-height: 1.5;
+}
+
+.home-accommodation-section .accommodation-card-tags {
+  margin-top: 16px;
+}
+
+@media (max-width: 760px) {
+  .home-accommodation-section .university-card-image {
+    height: 220px !important;
+  }
+
+  .home-accommodation-section .university-card-content {
+    padding: 18px;
+  }
+}

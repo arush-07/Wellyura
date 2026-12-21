@@ -3,14 +3,50 @@ import type { Metadata } from "next";
 import { AccommodationFilterList } from "@/components/accommodation-filter-list";
 import { accommodations } from "@/lib/accommodations";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/accommodation" },
-  title: "Student Accommodation Abroad: Housing Near Universities",
-  description:
-    "Explore student accommodation near universities and study destinations. Compare location, cost, amenities and campus commute context with Wellyura.",
-};
+type SearchParams = Promise<
+  Record<string, string | string[] | undefined>
+>;
 
-export default function AccommodationPage() {
+function value(input: string | string[] | undefined) {
+  return typeof input === "string" ? input : "";
+}
+
+export async function generateMetadata({
+  searchParams,
+}: {
+  searchParams: SearchParams;
+}): Promise<Metadata> {
+  const params = await searchParams;
+  const query = value(params.q).trim();
+
+  return {
+    alternates: {
+      canonical: "/accommodation",
+    },
+    title:
+      "Student Accommodation Abroad: Housing Near Universities",
+    description:
+      "Explore student accommodation near universities and study destinations. Compare location, cost, amenities and campus commute context with Wellyura.",
+    robots: query
+      ? {
+          index: false,
+          follow: true,
+        }
+      : {
+          index: true,
+          follow: true,
+        },
+  };
+}
+
+export default async function AccommodationPage({
+  searchParams,
+}: {
+  searchParams: SearchParams;
+}) {
+  const params = await searchParams;
+  const initialQuery = value(params.q).trim();
+
   return (
     <>
       <section className="page-hero">
@@ -38,6 +74,7 @@ export default function AccommodationPage() {
       <section className="section shell">
         <AccommodationFilterList
           stays={accommodations}
+          initialQuery={initialQuery}
         />
       </section>
     </>
