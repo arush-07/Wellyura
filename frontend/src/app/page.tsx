@@ -287,6 +287,21 @@ export default function HomePage() {
         </div>
       </section>
 
+      <section className="section shell home-referral-section">
+        <div className="home-referral-card">
+          <span className="eyebrow">Refer & Earn</span>
+          <h2>Help a friend find their home abroad.</h2>
+          <p>
+            Share Wellyura with friends looking for student accommodation
+            and become eligible for rewards after a qualifying booking.
+          </p>
+          <Link className="button button-dark" href="/refer-and-earn">
+            Start referring
+            <ArrowRight size={17} aria-hidden="true" />
+          </Link>
+        </div>
+      </section>
+
       <section className="section shell">
         <SectionHeading
           eyebrow="Housing across study destinations"

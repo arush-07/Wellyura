@@ -24,6 +24,9 @@ export default async function RegisterPage({
   const nextPath =
     safeAuthNext(params.next);
 
+  const referralCode =
+    typeof params.ref === "string" ? params.ref : "";
+
   return (
     <section className="auth-page auth-page-register">
       <div className="auth-art">
@@ -40,9 +43,8 @@ export default async function RegisterPage({
       </div>
 
       <div className="auth-form-wrap">
-        <RegisterForm nextPath={nextPath} />
+        <RegisterForm nextPath={nextPath} referralCode={referralCode} />
       </div>
     </section>
   );
 }
-

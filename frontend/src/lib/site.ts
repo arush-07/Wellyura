@@ -28,5 +28,9 @@ export const siteConfig = {
       href: "/countries",
       label: "Countries",
     },
+    {
+      href: "/refer-and-earn",
+      label: "Refer & Earn",
+    },
   ],
 };

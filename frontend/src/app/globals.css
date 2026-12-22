@@ -5667,3 +5667,26 @@ html {
     min-width: 0;
   }
 }
+
+.home-referral-card {
+  padding: clamp(32px, 6vw, 64px);
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  background: var(--paper);
+}
+
+.home-referral-card h2 {
+  max-width: 760px;
+  margin: 18px 0;
+  font-family: var(--display);
+  font-size: clamp(2.4rem, 5vw, 4.8rem);
+  line-height: .95;
+  letter-spacing: -.05em;
+}
+
+.home-referral-card p {
+  max-width: 680px;
+  margin-bottom: 26px;
+  color: var(--ink-soft);
+  line-height: 1.7;
+}

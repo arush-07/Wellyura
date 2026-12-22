@@ -15,7 +15,7 @@ import { useRouter } from "next/navigation";
 import { countries } from "@/lib/catalog";
 import { createClient } from "@/lib/supabase/client";
 
-export function RegisterForm({ nextPath }: { nextPath: string }) {
+export function RegisterForm({ nextPath, referralCode }: { nextPath: string; referralCode: string }) {
   const router = useRouter();
 
   const [fullName, setFullName] =
@@ -201,6 +201,11 @@ export function RegisterForm({ nextPath }: { nextPath: string }) {
 
       if (error) {
         throw error;
+      }
+
+      if (referralCode) {
+        const { error: referralError } = await supabase.rpc("claim_referral", { p_code: referralCode });
+        if (referralError) console.error("Referral claim failed:", referralError);
       }
 
       trackMetaConversion(
