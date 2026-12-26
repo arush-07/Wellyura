@@ -6458,3 +6458,29 @@ body:has(.home-accommodation-section) .home-referral-art {
     gap: 32px !important;
   }
 }
+
+/* Balanced desktop navigation distribution */
+@media (min-width: 1600px) {
+  .site-header .header-inner {
+    grid-template-columns: auto minmax(0, 1fr) auto !important;
+    column-gap: 36px !important;
+  }
+
+  .site-header .desktop-nav {
+    width: 100% !important;
+    min-width: 0;
+    justify-self: stretch !important;
+    justify-content: space-evenly !important;
+    gap: 16px !important;
+  }
+
+  .site-header .desktop-nav a {
+    font-size: 0.95rem !important;
+    white-space: nowrap;
+  }
+
+  .site-header .header-actions {
+    gap: 16px !important;
+    flex-shrink: 0;
+  }
+}
