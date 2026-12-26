@@ -1,4 +1,5 @@
 import { BreadcrumbStructuredData } from "@/components/breadcrumb-structured-data";
+import { isLondonUniversity, universityMetadata, UniversityStructuredData } from "@/components/university-seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -28,13 +29,7 @@ export async function generateMetadata({
     };
   }
 
-  return {
-    title: `${university.name}: Programmes, Intakes & Study Information`,
-    description: `Explore programmes, intakes, location and funding information for ${university.name} in ${university.city}, ${university.country}. Compare study options with Wellyura.`,
-    alternates: {
-      canonical: `/universities/${university.slug}`,
-    },
-  };
+  return universityMetadata(university);
 }
 
 export default async function UniversityPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -45,6 +40,7 @@ export default async function UniversityPage({ params }: { params: Promise<{ slu
 
   return (
     <>
+      <UniversityStructuredData university={university} />
       <BreadcrumbStructuredData
         items={[
           { name: "Universities", path: "/universities" },
@@ -96,7 +92,7 @@ export default async function UniversityPage({ params }: { params: Promise<{ slu
           </section>
 
           <section className="entity-section" id="programmes">
-            <h2>Programmes</h2>
+            <h2>Programmes at {university.name}</h2>
             {universityProgrammes.length ? (
               <div className="programme-list">{universityProgrammes.map((programme) => <ProgrammeCard programme={programme} key={programme.id} />)}</div>
             ) : <p>No programme records have been migrated for this institution yet.</p>}
@@ -131,6 +127,13 @@ export default async function UniversityPage({ params }: { params: Promise<{ slu
             <p><Building2 size={14} /> {university.type}</p>
             <p><Globe2 size={14} /> {university.country}</p>
           </div>
+          {isLondonUniversity(university) && (
+            <div className="sidebar-card">
+              <h3>Student accommodation in London</h3>
+              <p>Compare London homestays, en-suite rooms and studios. Confirm travel times, availability and tenancy details before booking.</p>
+              <Link className="button button-outline" href="/accommodation/london">Explore London accommodation</Link>
+            </div>
+          )}
           <div className="sidebar-card source-box">
             <strong>Data verification notice</strong>
             <p>This record was migrated from Wellyura v1. Fees, deadlines, admission requirements and scholarships must be checked against primary institutional sources before use.</p>

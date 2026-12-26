@@ -4,10 +4,27 @@ import { UniversityCard } from "@/components/university-card";
 import { UniversitySearchForm } from "@/components/university-search-form";
 import { countries, searchUniversities, universities } from "@/lib/catalog";
 
+const catalogueTitle = "Universities Abroad: Compare International Universities";
+const catalogueDescription = "Explore international universities and colleges across 12 study destinations. Compare programmes, locations, intakes and funding context with Wellyura.";
+
 export const metadata: Metadata = {
   alternates: { canonical: "/universities" },
-  title: "Universities Abroad: Compare International Universities",
-  description: "Explore international universities and colleges across 12 study destinations. Compare programmes, locations, intakes and funding context with Wellyura.",
+  title: catalogueTitle,
+  description: catalogueDescription,
+  openGraph: {
+    type: "website",
+    siteName: "Wellyura",
+    url: "/universities",
+    title: `${catalogueTitle} | Wellyura`,
+    description: catalogueDescription,
+    images: [{ url: "/opengraph-image.png", alt: "Wellyura" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${catalogueTitle} | Wellyura`,
+    description: catalogueDescription,
+    images: ["/twitter-image.png"],
+  },
 };
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
