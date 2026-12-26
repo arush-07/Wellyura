@@ -1,4 +1,6 @@
 import { BreadcrumbStructuredData } from "@/components/breadcrumb-structured-data";
+import { CountryStructuredData, countryMetadata, isUKDestination } from "@/components/country-seo";
+import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CountryFlag } from "@/components/country-flag";
@@ -26,13 +28,7 @@ export async function generateMetadata({
     };
   }
 
-  return {
-    title: `Study in ${country.name}: Universities & Programmes`,
-    description: `Study in ${country.name} with Wellyura. Explore universities, programmes, study cities and options across ${country.name}.`,
-    alternates: {
-      canonical: `/countries/${country.slug}`,
-    },
-  };
+  return countryMetadata(country);
 }
 
 export default async function CountryPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -44,6 +40,7 @@ export default async function CountryPage({ params }: { params: Promise<{ slug: 
 
   return (
     <>
+      <CountryStructuredData country={country} />
       <BreadcrumbStructuredData
         items={[
           { name: "Countries", path: "/countries" },
@@ -57,6 +54,11 @@ export default async function CountryPage({ params }: { params: Promise<{ slug: 
             <h1>Study in {country.name}</h1>
             <p>{country.tagline} {country.description}</p>
             <div className="page-hero-meta"><span className="stat-pill">{country.universityCount} institutions</span><span className="stat-pill">{country.programmeCount.toLocaleString()} programmes</span><span className="stat-pill">{country.cityCount} cities</span></div>
+            {isUKDestination(country) && (
+              <div className="entity-actions">
+                <Link className="button button-outline" href="/accommodation/london">Explore London student accommodation</Link>
+              </div>
+            )}
           </div>
           <div className="country-hero-visual" style={{ "--accent": country.accent } as React.CSSProperties}><CountryFlag code={country.code} slug={country.slug} name={country.name} className="country-hero-flag" /><span>{country.code}</span><small>Study destination</small></div>
         </div>

@@ -1,14 +1,11 @@
 import { CatalogIllustration } from "@/components/catalog-illustration";
+import { countriesMetadata, CountriesStructuredData } from "@/components/country-seo";
 import type { Metadata } from "next";
 import { Building2, Globe2, GraduationCap } from "lucide-react";
 import { CountryCard } from "@/components/country-card";
 import { countries } from "@/lib/catalog";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/countries" },
-  title: "Study Abroad Destinations: Countries, Universities & Programmes",
-  description: "Explore study abroad destinations by country. Compare universities, programmes, cities and study options across Wellyura's international catalogue.",
-};
+export const metadata: Metadata = countriesMetadata(countries);
 
 export default function CountriesPage() {
   const institutionTotal = countries.reduce((sum, country) => sum + country.universityCount, 0);
@@ -16,6 +13,7 @@ export default function CountriesPage() {
 
   return (
     <>
+      <CountriesStructuredData countries={countries} />
       <section data-wellyura-balanced-surface="countries" className="page-hero destination-page-hero">
         <div data-wellyura-balanced-hero="countries" className="shell page-hero-grid catalog-hero-shell">
           <div data-catalog-copy="heading"><span className="eyebrow">Study destinations</span><h1 data-wellyura-wide-page="countries">Explore study abroad<br /><em>destinations.</em></h1></div>
