@@ -1,6 +1,7 @@
 import { ealingRooms } from "@/lib/ealing-residence";
 import { stationCourtRooms } from "@/lib/station-court-residence";
 import { aldgatePricedRooms } from "@/lib/aldgate-residence";
+import { highburyPricedRooms } from "@/lib/highbury-residence";
 
 export type AccommodationDetail = Omit<Accommodation, "priceCad"> & { priceCad: number | null };
 
@@ -315,4 +316,5 @@ export const accommodations: Accommodation[] = [
   ...ealingRooms,
   ...stationCourtRooms,
   ...aldgatePricedRooms,
+  ...highburyPricedRooms,
 ];

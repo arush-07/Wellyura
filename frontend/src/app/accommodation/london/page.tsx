@@ -30,7 +30,7 @@ export default function LondonAccommodationPage() {
   const stays = groupAccommodationListings(accommodations.filter(
     (stay) => stay.city.trim().toLowerCase() === "london" && stay.country === "United Kingdom",
   ));
-  const featured = ["ealing-residence", "disraeli-homestay", "station-court-residence", "aldgate-residence"];
+  const featured = ["ealing-residence", "disraeli-homestay", "station-court-residence", "aldgate-residence", "highbury-residence"];
   const order = (slug: string) => { const i = featured.indexOf(slug); return i < 0 ? featured.length : i; };
   stays.sort((a, b) => order(a.slug) - order(b.slug));
   return (
@@ -65,6 +65,7 @@ export default function LondonAccommodationPage() {
                 <span className="london-seo-type">{stay.type}</span>
                 <h3>{stay.name}</h3>
                 <strong>{stay.roomCount ? "From " : ""}{formatAccommodationPrice(stay.priceCad, stay.country)} / {stay.billingPeriod}</strong>
+                {stay.slug === "highbury-residence" && <p>2027–2028 full-year rate (51 weeks)</p>}
                 <p>{stay.roomCount ? `${stay.roomCount} room options` : stay.genderPolicy}</p>
                 <span className="london-seo-card-cta">View property details &rarr;</span>
               </div>
@@ -89,6 +90,8 @@ export default function LondonAccommodationPage() {
         <p><Link href="/accommodation/station-court-residence">Station Court Residence</Link> offers three en-suite room types near Seven Sisters station, with advertised weekly rates for 2027-2028.</p>
         <h3>Aldgate and East London</h3>
         <p><Link href="/accommodation/aldgate-residence">Aldgate Residence</Link> offers six self-contained studio types near Aldgate East station. Three have advertised weekly rates for 2027–2028; three have prices on request.</p>
+        <h3>Holloway and North London</h3>
+        <p><Link href="/accommodation/highbury-residence">Highbury I Residence</Link> offers nine en-suite and studio types near Holloway Road station. Published 2027–2028 full-year rates start at £375 per week; 2026–2027 flexible offers are listed separately.</p>
         <h3>Homestay options in London</h3>
         <p><Link href="/accommodation/disraeli-homestay">Disraeli Homestay</Link> offers several room options with monthly advertised rents. Compare the facilities and bathroom arrangements on each room page before enquiring.</p>
         <h3>Planning your university commute</h3>

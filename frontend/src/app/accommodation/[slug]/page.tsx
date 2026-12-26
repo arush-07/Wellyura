@@ -3,6 +3,9 @@ import { getGroupedAccommodation } from "@/lib/accommodation-groups";
 import { EalingProperty } from "@/components/ealing-property";
 import { StationCourtProperty } from "@/components/station-court-property";
 import { AldgateProperty } from "@/components/aldgate-property";
+import { HighburyProperty } from "@/components/highbury-property";
+import { HighburyTenancyPricing } from "@/components/highbury-tenancy-pricing";
+import { getHighburyAccommodation, getHighburyRoomDetails, highburyRateNote } from "@/lib/highbury-residence";
 import { AldgateTenancyPricing } from "@/components/aldgate-tenancy-pricing";
 import { getAldgateAccommodation, getAldgateRoomDetails, aldgateRateNote } from "@/lib/aldgate-residence";
 import { StationCourtTenancyPricing } from "@/components/station-court-tenancy-pricing";
@@ -51,7 +54,7 @@ export async function generateMetadata({
 
   const stay = getGroupedAccommodation(slug) ?? accommodations.find(
     (item) => item.slug === slug,
-  ) ?? getAldgateAccommodation(slug);
+  ) ?? getAldgateAccommodation(slug) ?? getHighburyAccommodation(slug);
 
   if (!stay) {
     return {
@@ -77,7 +80,7 @@ export default async function AccommodationDetailPage({
 
   const stay = getGroupedAccommodation(slug) ?? accommodations.find(
     (item) => item.slug === slug,
-  ) ?? getAldgateAccommodation(slug);
+  ) ?? getAldgateAccommodation(slug) ?? getHighburyAccommodation(slug);
 
   if (!stay) {
     notFound();
@@ -87,10 +90,12 @@ export default async function AccommodationDetailPage({
   if (slug === "ealing-residence") return <EalingProperty />;
   if (slug === "station-court-residence") return <StationCourtProperty />;
   if (slug === "aldgate-residence") return <AldgateProperty />;
+  if (slug === "highbury-residence") return <HighburyProperty />;
   const ealingRoom = getEalingRoomDetails(slug);
   const stationCourtRoom = getStationCourtRoomDetails(slug);
   const aldgateRoom = getAldgateRoomDetails(slug);
-  const residenceRoom = ealingRoom || stationCourtRoom || aldgateRoom;
+  const highburyRoom = getHighburyRoomDetails(slug);
+  const residenceRoom = ealingRoom || stationCourtRoom || aldgateRoom || highburyRoom;
 
   return (
     <>
@@ -142,9 +147,9 @@ export default async function AccommodationDetailPage({
       <section className="section shell">
         {residenceRoom ? (
           <>
-            <Link href={aldgateRoom ? "/accommodation/aldgate-residence" : stationCourtRoom ? "/accommodation/station-court-residence" : "/accommodation/ealing-residence"} className="button button-outline">Back to {aldgateRoom ? "Aldgate Residence" : stationCourtRoom ? "Station Court Residence" : "Ealing Residence"}</Link>
+            <Link href={highburyRoom ? "/accommodation/highbury-residence" : aldgateRoom ? "/accommodation/aldgate-residence" : stationCourtRoom ? "/accommodation/station-court-residence" : "/accommodation/ealing-residence"} className="button button-outline">Back to {highburyRoom ? "Highbury I Residence" : aldgateRoom ? "Aldgate Residence" : stationCourtRoom ? "Station Court Residence" : "Ealing Residence"}</Link>
             <PropertyGallery photos={stay.images.map((src, index) => ({ src, alt: `${stay.name} in ${stay.city} - representative photo ${index + 1}` }))} name={stay.name} />
-            <p className="grouped-property-note">Representative room photographs; exact layout and view may vary. {stationCourtRoom && "The same representative photographs are used for all three Station Court room types."}{aldgateRoom && " Studio photographs are shared between room types and do not confirm a particular floor or view."}</p>
+            <p className="grouped-property-note">Representative room photographs; exact layout and view may vary. {stationCourtRoom && "The same representative photographs are used for all three Station Court room types."}{aldgateRoom && " Studio photographs are shared between room types and do not confirm a particular floor or view."}{highburyRoom && " Representative photographs are shared between room types and do not confirm a particular floor or view."}</p>
           </>
         ) : (
         <div className="accommodation-grid">
@@ -193,6 +198,7 @@ export default async function AccommodationDetailPage({
             {ealingRoom && <EalingTenancyPricing slug={stay.slug} />}
             {stationCourtRoom && <StationCourtTenancyPricing slug={stay.slug} />}
             {aldgateRoom && <AldgateTenancyPricing slug={stay.slug} />}
+            {highburyRoom && <HighburyTenancyPricing slug={stay.slug} />}
             <AccommodationActions
               accommodationSlug={stay.slug}
               accommodationName={stay.name}
@@ -203,7 +209,7 @@ export default async function AccommodationDetailPage({
           <aside className="entity-sidebar">
             <div className="sidebar-card">
               <span className="card-kicker">
-                {stay.priceCad === null ? "Rent information" : residenceRoom ? "Advertised weekly rate from" : "Monthly estimate"}
+                {highburyRoom ? "2027–2028 full-year rent" : stay.priceCad === null ? "Rent information" : residenceRoom ? "Advertised weekly rate from" : "Monthly estimate"}
               </span>
 
               <h3>
@@ -211,7 +217,7 @@ export default async function AccommodationDetailPage({
               </h3>
 
               <p>
-                {aldgateRoom ? (stay.priceCad === null ? "Enquire for rent, tenancy terms and availability." : aldgateRateNote) : stationCourtRoom ? stationCourtRateNote : ealingRoom ? ealingRateNote : "Estimated monthly listing price shown in the local currency."}
+                {highburyRoom ? highburyRateNote : aldgateRoom ? (stay.priceCad === null ? "Enquire for rent, tenancy terms and availability." : aldgateRateNote) : stationCourtRoom ? stationCourtRateNote : ealingRoom ? ealingRateNote : "Estimated monthly listing price shown in the local currency."}
               </p>
             </div>
 

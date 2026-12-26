@@ -6,6 +6,7 @@ const groups = [
   { slug: "ealing-residence", name: "Ealing Residence" },
   { slug: "station-court-residence", name: "Station Court Residence" },
   { slug: "aldgate-residence", name: "Aldgate Residence" },
+  { slug: "highbury-residence", name: "Highbury I Residence" },
   { slug: "disraeli-homestay", name: "Disraeli Homestay" },
 ];
 
@@ -46,6 +47,13 @@ export function buildAccommodationMetadata(stay: AccommodationDetail): Metadata 
   if (stay.slug === "ealing-residence") {
     title = "Ealing Residence | Student Accommodation in North Acton";
     description = "Explore Ealing Residence in North Acton, London. Compare furnished en-suite rooms and studios, gym, study spaces, weekly rates and tenancy options.";
+  } else if (stay.slug === "highbury-residence") {
+    title = "Highbury I Residence | Student Accommodation in Holloway";
+    description = "Explore nine room types at Highbury I Residence near Holloway Road station, with gym, cinema and study spaces. 2027–28 full-year rates from £375/week.";
+  } else if (parentFor(stay)?.slug === "highbury-residence") {
+    const room = stay.name.replace(/^Highbury I Residence\s*-\s*/i, "");
+    title = `Highbury I Residence: ${room}`;
+    description = concise(`${room} in Holloway, London. Private bathroom. ${stay.priceCad === null ? "2027–28 price on request." : `2027–28 full-year rate £${stay.priceCad}/week.`}`);
   } else if (stay.slug === "aldgate-residence") {
     title = "Aldgate Residence | Student Studios in East London";
     description = "Explore six studio types at Aldgate Residence in East London, with private kitchens and bathrooms, a gym and study areas. Published weekly rates from £541.";

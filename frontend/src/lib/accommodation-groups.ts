@@ -1,6 +1,7 @@
 import { accommodations, type Accommodation } from "@/lib/accommodations";
 import { stationCourtRooms, stationCourtPhotos, stationCourtAmenities, stationCourtAbout, stationCourtCommute } from "@/lib/station-court-residence";
 import { aldgateRooms, aldgatePricedRooms, aldgatePhotos, aldgateAmenities, aldgateAbout, aldgateCommute } from "@/lib/aldgate-residence";
+import { highburyRooms, highburyPricedRooms, highburyPhotos, highburyAmenities, highburyAbout, highburyCommute } from "@/lib/highbury-residence";
 import { ealingRooms, ealingCommonImages, ealingAmenities, ealingAbout, ealingCommute } from "@/lib/ealing-residence";
 
 export type AccommodationListing = Accommodation & {
@@ -67,11 +68,26 @@ export function getAldgateProperty(): AccommodationListing {
   };
 }
 
+export function getHighburyProperty(): AccommodationListing {
+  return {
+    ...highburyPricedRooms[0],
+    slug: "highbury-residence",
+    name: "Highbury I Residence",
+    priceCad: Math.min(...highburyPricedRooms.map((room) => room.priceCad)),
+    roomCount: highburyRooms.length,
+    description: highburyAbout,
+    amenities: highburyAmenities,
+    images: highburyPhotos.map((photo) => photo.src),
+    commute: highburyCommute,
+  };
+}
+
 export function getGroupedAccommodation(slug: string): AccommodationListing | undefined {
   if (slug === "disraeli-homestay") return getDisraeliProperty();
   if (slug === "ealing-residence") return getEalingProperty();
   if (slug === "station-court-residence") return getStationCourtProperty();
   if (slug === "aldgate-residence") return getAldgateProperty();
+  if (slug === "highbury-residence") return getHighburyProperty();
   return undefined;
 }
 
@@ -89,7 +105,9 @@ export function groupAccommodationListings(
           ? getStationCourtProperty()
           : stay.slug.startsWith("aldgate-residence-")
             ? getAldgateProperty()
-            : stay;
+            : stay.slug.startsWith("highbury-residence-")
+              ? getHighburyProperty()
+              : stay;
 
     if (seen.has(property.slug)) return [];
 

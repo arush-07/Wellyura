@@ -1,5 +1,6 @@
-import { getDisraeliProperty, getEalingProperty, getStationCourtProperty, getAldgateProperty } from "@/lib/accommodation-groups";
+import { getDisraeliProperty, getEalingProperty, getStationCourtProperty, getAldgateProperty, getHighburyProperty } from "@/lib/accommodation-groups";
 import { aldgateUnpricedRooms } from "@/lib/aldgate-residence";
+import { highburyUnpricedRooms } from "@/lib/highbury-residence";
 import { shouldIndexProgramme } from "@/lib/programme-seo";
 import type { MetadataRoute } from "next";
 
@@ -80,7 +81,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }));
 
   const accommodationPages: MetadataRoute.Sitemap =
-    [...accommodations, ...aldgateUnpricedRooms, getDisraeliProperty(), getEalingProperty(), getStationCourtProperty(), getAldgateProperty()].map((stay) => ({
+    [...accommodations, ...aldgateUnpricedRooms, ...highburyUnpricedRooms, getDisraeliProperty(), getEalingProperty(), getStationCourtProperty(), getAldgateProperty(), getHighburyProperty()].map((stay) => ({
       url: `${siteConfig.url}/accommodation/${stay.slug}`,
       images: stay.images.map(
         (image) => `${siteConfig.url}${image}`,

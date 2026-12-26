@@ -85,7 +85,7 @@ export function GroupedProperty({ property, rooms, about, galleryPhotos, commonA
     <span className="eyebrow">{property.type}</span>
     <h1>{property.name}</h1>
     <div className="grouped-property-price">
-      <span>Starting from</span>
+      <span>{property.slug === "highbury-residence" ? "2027–2028 full-year rates from" : "Starting from"}</span>
       <strong>{price}<small> / {property.billingPeriod}</small></strong>
     </div>
     <p className="grouped-property-location">
@@ -133,6 +133,7 @@ export function GroupedProperty({ property, rooms, about, galleryPhotos, commonA
                 <div className="grouped-room-content">
                   <h3>{room.name}</h3>
                   <strong>{room.priceCad === null ? "Price on request" : <>{room.billingPeriod === "week" ? "From " : ""}{formatAccommodationPrice(room.priceCad, room.country)} / {room.billingPeriod}</>}</strong>
+                  {property.slug === "highbury-residence" && <p className="grouped-property-note">2027–2028 {room.priceCad === null ? "rent" : "full-year rate (51 weeks)"}</p>}
                   <p>{room.description}</p>
                   <span className="button button-outline">View room details <ArrowRight size={15} aria-hidden="true" /></span>
                 </div>
