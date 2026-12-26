@@ -30,7 +30,7 @@ export default function LondonAccommodationPage() {
   const stays = groupAccommodationListings(accommodations.filter(
     (stay) => stay.city.trim().toLowerCase() === "london" && stay.country === "United Kingdom",
   ));
-  const featured = ["ealing-residence", "disraeli-homestay"];
+  const featured = ["ealing-residence", "disraeli-homestay", "station-court-residence"];
   const order = (slug: string) => { const i = featured.indexOf(slug); return i < 0 ? featured.length : i; };
   stays.sort((a, b) => order(a.slug) - order(b.slug));
   return (
@@ -85,6 +85,8 @@ export default function LondonAccommodationPage() {
         <p>Start with your university campus and compare the door-to-door commute, not just the distance on a map. Consider travel costs, evening transport, nearby shops and the facilities you need for studying.</p>
         <h3>North Acton and West London</h3>
         <p><Link href="/accommodation/ealing-residence">Ealing Residence</Link> is a student residence in North Acton with en-suite and studio options. Its listing describes a location close to North Acton Underground Station, as well as shared study and social spaces.</p>
+        <h3>Tottenham and North London</h3>
+        <p><Link href="/accommodation/station-court-residence">Station Court Residence</Link> offers three en-suite room types near Seven Sisters station, with advertised weekly rates for 2027-2028.</p>
         <h3>Homestay options in London</h3>
         <p><Link href="/accommodation/disraeli-homestay">Disraeli Homestay</Link> offers several room options with monthly advertised rents. Compare the facilities and bathroom arrangements on each room page before enquiring.</p>
         <h3>Planning your university commute</h3>

@@ -1,4 +1,5 @@
 import { ealingRooms } from "@/lib/ealing-residence";
+import { stationCourtRooms } from "@/lib/station-court-residence";
 
 export type Accommodation = {
   slug: string;
@@ -309,4 +310,5 @@ export const accommodations: Accommodation[] = [
     ],
   },
   ...ealingRooms,
+  ...stationCourtRooms,
 ];

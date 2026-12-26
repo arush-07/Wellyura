@@ -67,7 +67,7 @@ export default function HomePage() {
       shouldIndexProgramme(programme.slug, programme.name),
     )
     .slice(0, 8);
-  const featuredPropertyOrder = ["ealing-residence", "disraeli-homestay"];
+  const featuredPropertyOrder = ["ealing-residence", "disraeli-homestay", "station-court-residence"];
   const featuredRank = (slug: string) => {
     const index = featuredPropertyOrder.indexOf(slug);
     return index < 0 ? featuredPropertyOrder.length : index;

@@ -1,4 +1,4 @@
-import { getDisraeliProperty, getEalingProperty } from "@/lib/accommodation-groups";
+import { getDisraeliProperty, getEalingProperty, getStationCourtProperty } from "@/lib/accommodation-groups";
 import { shouldIndexProgramme } from "@/lib/programme-seo";
 import type { MetadataRoute } from "next";
 
@@ -79,7 +79,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }));
 
   const accommodationPages: MetadataRoute.Sitemap =
-    [...accommodations, getDisraeliProperty(), getEalingProperty()].map((stay) => ({
+    [...accommodations, getDisraeliProperty(), getEalingProperty(), getStationCourtProperty()].map((stay) => ({
       url: `${siteConfig.url}/accommodation/${stay.slug}`,
       images: stay.images.map(
         (image) => `${siteConfig.url}${image}`,

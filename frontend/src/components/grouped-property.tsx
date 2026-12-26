@@ -1,5 +1,6 @@
 // Wellyura grouped property upgrade
 import Image from "next/image";
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, Bath, BedDouble, BookOpen, Check, CookingPot, Gift, MapPin, Thermometer, UsersRound, WashingMachine, Wifi } from "lucide-react";
 import { BreadcrumbStructuredData } from "@/components/breadcrumb-structured-data";
@@ -50,7 +51,7 @@ function AmenityIcon({ name }: { name: string }) {
   return <Icon size={22} aria-hidden="true" />;
 }
 
-export function GroupedProperty({ property, rooms, about, galleryPhotos, commonAmenities, address, rateNote }: {
+export function GroupedProperty({ property, rooms, about, galleryPhotos, commonAmenities, address, rateNote, locationDetails }: {
   property: Accommodation;
   rooms: Accommodation[];
   about: string;
@@ -58,6 +59,7 @@ export function GroupedProperty({ property, rooms, about, galleryPhotos, commonA
   commonAmenities?: string[];
   address?: string;
   rateNote?: string;
+  locationDetails?: ReactNode;
 }) {
   const photos = galleryPhotos ?? getPhotos(rooms);
   const amenities = commonAmenities ?? getCommonAmenities(rooms);
@@ -142,6 +144,7 @@ export function GroupedProperty({ property, rooms, about, galleryPhotos, commonA
           <h2>Location &amp; connectivity</h2>
           <p className="grouped-property-location"><MapPin size={18} aria-hidden="true" /> {address ?? `${property.city}, ${property.country}`}</p>
           <p>{property.commute}</p>
+          {locationDetails}
           <p className="grouped-property-note">Exact travel times, availability and final prices need to be reconfirmed before booking.</p>
         </section>
       </div>

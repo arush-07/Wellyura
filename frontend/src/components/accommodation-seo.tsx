@@ -4,6 +4,7 @@ import { siteConfig } from "@/lib/site";
 
 const groups = [
   { slug: "ealing-residence", name: "Ealing Residence" },
+  { slug: "station-court-residence", name: "Station Court Residence" },
   { slug: "disraeli-homestay", name: "Disraeli Homestay" },
 ];
 
@@ -44,6 +45,13 @@ export function buildAccommodationMetadata(stay: Accommodation): Metadata {
   if (stay.slug === "ealing-residence") {
     title = "Ealing Residence | Student Accommodation in North Acton";
     description = "Explore Ealing Residence in North Acton, London. Compare furnished en-suite rooms and studios, gym, study spaces, weekly rates and tenancy options.";
+  } else if (stay.slug === "station-court-residence") {
+    title = "Station Court Residence | Student Accommodation in Tottenham";
+    description = "Explore Station Court Residence in Tottenham, London. Compare three furnished en-suite room types and advertised 2027-2028 weekly rates from £255.";
+  } else if (parentFor(stay)?.slug === "station-court-residence") {
+    const room = stay.name.replace(/^Station Court Residence\s*-\s*/i, "");
+    title = `Station Court Residence: ${room}`;
+    description = concise(`${room} at Station Court Residence in Tottenham, London. 11 m², private bathroom and shared kitchen. Advertised 2027-2028 rate from £${stay.priceCad}/week.`);
   } else if (stay.slug === "disraeli-homestay") {
     title = "Disraeli Homestay | Student Accommodation in London";
     description = "Compare seven room options at Disraeli Homestay in London, including an en-suite option. Explore photos, monthly rent and facilities before enquiring.";
