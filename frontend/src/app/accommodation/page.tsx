@@ -74,6 +74,8 @@ export default async function AccommodationPage({
             <AccommodationIllustration />
           </div>
         </div>
+
+        <div className="shell london-catalog-entry"><a href="/accommodation/london">Student accommodation in London &rarr;</a></div>
       </section>
 
       <section className="section shell">

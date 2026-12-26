@@ -6484,3 +6484,69 @@ body:has(.home-accommodation-section) .home-referral-art {
     flex-shrink: 0;
   }
 }
+
+/* London accommodation SEO landing */
+.london-seo-page .shell { width: min(1500px, 90vw); max-width: none; margin-inline: auto; }
+.london-seo-hero { padding-block: clamp(36px, 5vw, 76px); background: var(--paper); }
+.london-seo-breadcrumb { display: flex; flex-wrap: wrap; gap: 8px; font-size: .85rem; margin-bottom: 28px; }
+.london-seo-breadcrumb a, .london-seo-guide a, .london-seo-entry a, .london-catalog-entry a { text-decoration: underline; text-underline-offset: 4px; font-weight: 700; }
+.london-seo-hero h1 { font-family: var(--display); font-size: clamp(2.5rem, 5.5vw, 5.5rem); line-height: .99; letter-spacing: -.05em; max-width: 20ch; margin: 18px 0; overflow-wrap: anywhere; }
+.london-seo-hero h1 em { color: var(--coral); }
+.london-seo-hero p, .london-seo-section > p { max-width: 78ch; line-height: 1.7; }
+.london-seo-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.london-seo-section { padding-block: clamp(28px, 4vw, 56px); }
+.london-seo-section h2 { font-family: var(--display); font-size: clamp(1.8rem, 3vw, 3rem); line-height: 1.1; letter-spacing: -.035em; margin: 12px 0; }
+.london-seo-grid, .london-seo-info-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 20px; margin-top: 24px; }
+.london-seo-card { min-width: 0; display: flex; flex-direction: column; overflow: hidden; background: var(--white); border: 1px solid var(--line); border-radius: 18px; color: var(--ink); text-decoration: none; }
+.london-seo-card img { width: 100%; height: auto; aspect-ratio: 16/10; object-fit: cover; }
+.london-seo-card-body { display: flex; flex-direction: column; flex: 1; gap: 10px; padding: 20px; min-width: 0; }
+.london-seo-card h3, .london-seo-info-grid h3, .london-seo-guide h3 { font-size: 1.25rem; line-height: 1.2; margin: 0; overflow-wrap: anywhere; }
+.london-seo-type { font-size: .8rem; color: var(--ink-soft); }
+.london-seo-card-body p { margin: 0; }
+.london-seo-card-cta { margin-top: auto; padding-top: 10px; font-weight: 700; }
+.london-seo-card:hover { border-color: var(--ink); }
+.london-seo-info-grid article { border: 1px solid var(--line); background: var(--white); border-radius: 16px; padding: 20px; }
+.london-seo-info-grid p, .london-seo-guide p { line-height: 1.7; }
+.london-seo-guide h3 { margin-top: 24px; }
+.london-seo-bottom { background: var(--ink); color: white; border-radius: 20px; padding: clamp(24px, 4vw, 44px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; }
+.london-seo-bottom > div { flex: 1 1 360px; min-width: 0; }
+.london-seo-entry { margin: 0 0 20px; }
+.london-catalog-entry { padding-block: 12px 24px; }
+@media (max-width: 1050px) { .london-seo-grid, .london-seo-info-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width: 640px) { .london-seo-grid, .london-seo-info-grid { grid-template-columns: minmax(0,1fr); } .london-seo-bottom > div { flex-basis: 100%; } }
+
+/* London hero refinement */
+.london-seo-page .london-seo-hero { padding-block: clamp(28px, 3.5vw, 52px) 24px; }
+.london-seo-hero > .shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  align-items: center;
+  column-gap: clamp(24px, 4vw, 64px);
+  row-gap: 20px;
+}
+.london-seo-hero .london-seo-breadcrumb { grid-column: 1 / -1; margin-bottom: 0; }
+.london-hero-copy, .london-hero-art { min-width: 0; }
+.london-seo-hero .london-hero-copy h1 {
+  font-size: clamp(2.5rem, 4.5vw, 4.8rem);
+  max-width: 22ch;
+  line-height: 1.04;
+  text-wrap: balance;
+  overflow-wrap: normal;
+}
+.london-hero-art { display: grid; place-items: center; }
+.london-hero-art svg { display: block; width: 100%; max-width: 520px; height: auto; }
+.london-seo-page #london-properties { padding-top: 24px; scroll-margin-top: 150px; }
+@keyframes london-hero-reveal { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+.london-hero-art .london-art-shape { animation: london-hero-reveal .65s ease-out both; }
+.london-hero-art .london-art-connectors { animation: london-hero-reveal .5s .45s ease-out both; }
+.london-hero-art .london-art-labels { animation: london-hero-reveal .5s .85s ease-out both; }
+.london-hero-art .london-art-tagline { animation: london-hero-reveal .5s 1.25s ease-out both; }
+@media (max-width: 900px) {
+  .london-seo-hero > .shell { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .london-hero-art svg { max-width: 400px; }
+  .london-seo-hero .london-hero-copy h1 { font-size: clamp(2.2rem, 6vw, 3.8rem); overflow-wrap: anywhere; }
+  .london-seo-page #london-properties { padding-top: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .london-hero-art svg > g { animation: none !important; }
+}

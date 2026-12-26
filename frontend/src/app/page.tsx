@@ -246,6 +246,7 @@ export default function HomePage() {
           href="/accommodation"
         />
 
+        <p className="london-seo-entry"><a href="/accommodation/london">Explore student accommodation in London &rarr;</a></p>
         <div className="accommodation-grid">
           {featuredAccommodations.map((stay, index) => (
             <Link
@@ -562,3 +563,9 @@ export default function HomePage() {
     </>
   );
 }
+
+export const metadata: import("next").Metadata = {
+  alternates: {
+    canonical: "/",
+  },
+};

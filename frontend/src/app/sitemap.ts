@@ -23,6 +23,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/programmes",
     "/countries",
     "/accommodation",
+    "/accommodation/london",
+    "/refer-and-earn",
     "/guides",
     "/faq",
     "/about",
