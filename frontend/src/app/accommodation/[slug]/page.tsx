@@ -1,5 +1,9 @@
 import { DisraeliProperty } from "@/components/disraeli-property";
-import { getDisraeliProperty } from "@/lib/accommodation-groups";
+import { getGroupedAccommodation } from "@/lib/accommodation-groups";
+import { EalingProperty } from "@/components/ealing-property";
+import { EalingTenancyPricing } from "@/components/ealing-tenancy-pricing";
+import { PropertyGallery } from "@/components/property-gallery";
+import { getEalingRoomDetails, ealingRateNote } from "@/lib/ealing-residence";
 import { BreadcrumbStructuredData } from "@/components/breadcrumb-structured-data";
 import { formatAccommodationPrice } from "@/lib/accommodation-pricing";
 import type { Metadata } from "next";
@@ -37,7 +41,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
 
-  const stay = slug === "disraeli-homestay" ? getDisraeliProperty() : accommodations.find(
+  const stay = getGroupedAccommodation(slug) ?? accommodations.find(
     (item) => item.slug === slug,
   );
 
@@ -69,7 +73,7 @@ export default async function AccommodationDetailPage({
 }) {
   const { slug } = await params;
 
-  const stay = slug === "disraeli-homestay" ? getDisraeliProperty() : accommodations.find(
+  const stay = getGroupedAccommodation(slug) ?? accommodations.find(
     (item) => item.slug === slug,
   );
 
@@ -78,6 +82,8 @@ export default async function AccommodationDetailPage({
   }
 
   if (slug === "disraeli-homestay") return <DisraeliProperty />;
+  if (slug === "ealing-residence") return <EalingProperty />;
+  const ealingRoom = getEalingRoomDetails(slug);
 
   return (
     <>
@@ -87,7 +93,7 @@ export default async function AccommodationDetailPage({
           { name: stay.name, path: `/accommodation/${stay.slug}` },
         ]}
       />
-      <section className="entity-hero">
+      <section className={`entity-hero${ealingRoom ? " ealing-room-hero" : ""}`}>
         <div className="shell">
           <div className="entity-breadcrumb">
             <Link href="/accommodation">
@@ -126,6 +132,13 @@ export default async function AccommodationDetailPage({
       </section>
 
       <section className="section shell">
+        {ealingRoom ? (
+          <>
+            <Link href="/accommodation/ealing-residence" className="button button-outline">Back to Ealing Residence</Link>
+            <PropertyGallery photos={stay.images.map((src, index) => ({ src, alt: `${stay.name} - representative photo ${index + 1}` }))} name={stay.name} />
+            <p className="grouped-property-note">Representative room photographs; exact layout and view may vary.</p>
+          </>
+        ) : (
         <div className="accommodation-grid">
           {stay.images.slice(1).map(
             (image, index) => (
@@ -142,6 +155,7 @@ export default async function AccommodationDetailPage({
             ),
           )}
         </div>
+        )}
 
         <div className="entity-layout">
           <div>
@@ -170,6 +184,7 @@ export default async function AccommodationDetailPage({
               </p>
             </section>
 
+            {ealingRoom && <EalingTenancyPricing slug={stay.slug} />}
             <AccommodationActions
               accommodationSlug={stay.slug}
               accommodationName={stay.name}
@@ -180,7 +195,7 @@ export default async function AccommodationDetailPage({
           <aside className="entity-sidebar">
             <div className="sidebar-card">
               <span className="card-kicker">
-                Monthly estimate
+                {ealingRoom ? "Advertised weekly rate from" : "Monthly estimate"}
               </span>
 
               <h3>
@@ -189,7 +204,7 @@ export default async function AccommodationDetailPage({
               </h3>
 
               <p>
-                Estimated monthly listing price shown in the local currency.
+                {ealingRoom ? ealingRateNote : "Estimated monthly listing price shown in the local currency."}
               </p>
             </div>
 

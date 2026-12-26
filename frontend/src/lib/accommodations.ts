@@ -1,3 +1,5 @@
+import { ealingRooms } from "@/lib/ealing-residence";
+
 export type Accommodation = {
   slug: string;
   name: string;
@@ -306,5 +308,5 @@ export const accommodations: Accommodation[] = [
       "/accommodation/sergios-homestay/detail-4.jpeg",
     ],
   },
-
+  ...ealingRooms,
 ];

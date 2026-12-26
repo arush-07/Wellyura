@@ -1,4 +1,5 @@
 import { accommodations, type Accommodation } from "@/lib/accommodations";
+import { ealingRooms, ealingCommonImages, ealingAmenities, ealingAbout, ealingCommute } from "@/lib/ealing-residence";
 
 export type AccommodationListing = Accommodation & {
   roomCount?: number;
@@ -22,6 +23,26 @@ export function getDisraeliProperty(): AccommodationListing {
   };
 }
 
+export function getEalingProperty(): AccommodationListing {
+  return {
+    ...ealingRooms[0],
+    slug: "ealing-residence",
+    name: "Ealing Residence",
+    priceCad: Math.min(...ealingRooms.map((room) => room.priceCad)),
+    roomCount: ealingRooms.length,
+    description: ealingAbout,
+    amenities: ealingAmenities,
+    images: ealingCommonImages,
+    commute: ealingCommute,
+  };
+}
+
+export function getGroupedAccommodation(slug: string): AccommodationListing | undefined {
+  if (slug === "disraeli-homestay") return getDisraeliProperty();
+  if (slug === "ealing-residence") return getEalingProperty();
+  return undefined;
+}
+
 export function groupAccommodationListings(
   stays: Accommodation[],
 ): AccommodationListing[] {
@@ -30,7 +51,9 @@ export function groupAccommodationListings(
   return stays.flatMap((stay) => {
     const property = stay.slug.startsWith("disraeli-homestay-")
       ? getDisraeliProperty()
-      : stay;
+      : stay.slug.startsWith("ealing-residence-")
+        ? getEalingProperty()
+        : stay;
 
     if (seen.has(property.slug)) return [];
 

@@ -49,13 +49,17 @@ function AmenityIcon({ name }: { name: string }) {
   return <Icon size={22} aria-hidden="true" />;
 }
 
-export function GroupedProperty({ property, rooms, about }: {
+export function GroupedProperty({ property, rooms, about, galleryPhotos, commonAmenities, address, rateNote }: {
   property: Accommodation;
   rooms: Accommodation[];
   about: string;
+  galleryPhotos?: PropertyPhoto[];
+  commonAmenities?: string[];
+  address?: string;
+  rateNote?: string;
 }) {
-  const photos = getPhotos(rooms);
-  const amenities = getCommonAmenities(rooms);
+  const photos = galleryPhotos ?? getPhotos(rooms);
+  const amenities = commonAmenities ?? getCommonAmenities(rooms);
   const price = formatAccommodationPrice(property.priceCad, property.country);
   const gender = /no preference/i.test(property.genderPolicy) ? "All students" : property.genderPolicy;
 
@@ -105,7 +109,7 @@ export function GroupedProperty({ property, rooms, about }: {
         </section>
         <section id="property-amenities" className="grouped-property-section">
           <h2>Common amenities</h2>
-          <p>Facilities listed across every room option.</p>
+          <p>{commonAmenities ? "Published facilities at this residence." : "Facilities listed across every room option."}</p>
           {amenities.length > 0 ? (
             <div className="grouped-property-amenities">
               {amenities.map((amenity) => (
@@ -117,14 +121,15 @@ export function GroupedProperty({ property, rooms, about }: {
         </section>
         <section id="property-rooms" className="grouped-property-section grouped-property-room-section">
           <h2>Explore {rooms.length} room options</h2>
-          <p>Compare photos, monthly prices and individual facilities. Availability is confirmed when you enquire.</p>
+          <p>Compare photos, {property.billingPeriod === "week" ? "weekly" : "monthly"} prices and individual facilities. Availability is confirmed when you enquire.</p>
+          {rateNote && <p className="grouped-property-note">{rateNote}</p>}
           <div className="grouped-room-grid">
             {rooms.map((room) => (
               <Link className="grouped-room-card" href={`/accommodation/${room.slug}`} key={room.slug}>
                 {room.images[0] && <div className="grouped-room-image"><Image src={room.images[0]} alt={room.name} fill sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw" /></div>}
                 <div className="grouped-room-content">
                   <h3>{room.name}</h3>
-                  <strong>{formatAccommodationPrice(room.priceCad, room.country)} / {room.billingPeriod}</strong>
+                  <strong>{room.billingPeriod === "week" ? "From " : ""}{formatAccommodationPrice(room.priceCad, room.country)} / {room.billingPeriod}</strong>
                   <p>{room.description}</p>
                   <span className="button button-outline">View room details <ArrowRight size={15} aria-hidden="true" /></span>
                 </div>
@@ -134,7 +139,7 @@ export function GroupedProperty({ property, rooms, about }: {
         </section>
         <section id="property-location" className="grouped-property-section">
           <h2>Location &amp; connectivity</h2>
-          <p className="grouped-property-location"><MapPin size={18} aria-hidden="true" /> {property.city}, {property.country}</p>
+          <p className="grouped-property-location"><MapPin size={18} aria-hidden="true" /> {address ?? `${property.city}, ${property.country}`}</p>
           <p>{property.commute}</p>
           <p className="grouped-property-note">Exact travel times, availability and final prices need to be reconfirmed before booking.</p>
         </section>

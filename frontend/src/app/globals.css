@@ -6166,3 +6166,29 @@ body:has(.property-gallery-dialog[open]) { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .catalog-art-stage { animation: none; }
 }
+
+.ealing-tenancy-scroll { overflow-x: auto; margin: 1rem 0; }
+.ealing-tenancy-table { width: 100%; border-collapse: collapse; text-align: left; }
+.ealing-tenancy-table th, .ealing-tenancy-table td { padding: 12px 10px; border-bottom: 1px solid rgba(17,22,43,.15); vertical-align: top; }
+.ealing-tenancy-table thead th { color: #11162b; font-weight: 700; }
+.ealing-tenancy-table td:last-child { white-space: nowrap; font-weight: 700; }
+@media (max-width: 600px) { .ealing-tenancy-table th, .ealing-tenancy-table td { padding: 9px 6px; font-size: .85rem; } }
+
+/* Ealing Residence room headings */
+.ealing-room-hero .entity-heading {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.ealing-room-hero .entity-heading > div {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+}
+
+.ealing-room-hero .entity-heading h1 {
+  font-size: clamp(1.8rem, 3.4vw, 3.25rem) !important;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  max-width: 30ch;
+  text-wrap: balance;
+}
