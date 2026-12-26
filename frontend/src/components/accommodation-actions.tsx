@@ -4,6 +4,7 @@ import {
   trackMetaConversion,
 } from "@/lib/meta-conversions";
 
+import { createClient } from "@/lib/supabase/client";
 import type { FormEvent } from "react";
 import { useCallback, useEffect, useState } from "react";
 import { CalendarDays, Send, Star, Trash2 } from "lucide-react";
@@ -157,7 +158,7 @@ export function AccommodationActions({
     setInquiryStatus("");
 
     try {
-      await submitHousingInquiry(
+      const inquiryId = await submitHousingInquiry(
         accommodationSlug,
         {
           roomType,
@@ -177,9 +178,19 @@ export function AccommodationActions({
       setMessage("");
       setShowInquiry(false);
 
-      setInquiryStatus(
-        "Availability request submitted.",
-      );
+      let notificationSent = false;
+      try {
+        const { data, error } = await createClient().functions.invoke(
+          "send-enquiry-email",
+          { body: { kind: "housing_inquiry", request_id: inquiryId } },
+        );
+        notificationSent = !error && data?.ok === true;
+      } catch (error) {
+        console.warn("Room enquiry notification unavailable:", error);
+      }
+      setInquiryStatus(notificationSent
+        ? "Availability request submitted."
+        : "Availability request saved. Email notification could not be confirmed; please do not resubmit.");
     } catch (error) {
       if (handleAuthError(error)) {
         return;

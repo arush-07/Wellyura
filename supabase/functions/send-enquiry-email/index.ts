@@ -826,10 +826,110 @@ export default {
         }
       }
 
-      return json(
-        {
-          error:
-            "Unknown enquiry type.",
+      if (kind === "housing_inquiry") {
+        const claims = context.userClaims as { id?: string; email?: string } | null;
+        const userId = typeof claims?.id === "string" ? claims.id : "";
+        if (!userId) return json({ error: "Authentication required." }, 401);
+
+        const inquiryId = cleanString(body.request_id, 100);
+        if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(inquiryId)) {
+          return json({ error: "Valid enquiry reference is required." }, 400);
+        }
+        const admin = context.supabaseAdmin;
+        const { data: inquiry, error: inquiryError } = await admin
+          .from("housing_inquiries")
+          .select("id,user_id,accommodation_id,room_type,check_in_date,check_out_date,message,created_at")
+          .eq("id", inquiryId)
+          .eq("user_id", userId)
+          .maybeSingle();
+        if (inquiryError) {
+          console.error("Room enquiry lookup failed:", inquiryError);
+          return json({ error: "Notification service temporarily unavailable." }, 503);
+        }
+        if (!inquiry) return json({ error: "Enquiry not found." }, 404);
+
+        const { data: previous, error: lookupError } = await admin
+          .from("housing_inquiry_email_deliveries")
+          .select("resend_email_id")
+          .eq("inquiry_id", inquiry.id)
+          .maybeSingle();
+        if (lookupError) {
+          console.error("Room enquiry delivery lookup failed:", lookupError);
+          return json({ error: "Notification service temporarily unavailable." }, 503);
+        }
+        if (previous) return json({ ok: true, already_sent: true, email_id: previous.resend_email_id });
+
+        // Use the existing shared housing notification quota, not a new unrestricted scope.
+        try {
+          if (!(await consumeEmailLimit(admin, "housing_user", userId))) {
+            return json({ error: "Too many notification requests. Please try again later." }, 429);
+          }
+        } catch (error) {
+          console.error("Room enquiry rate limit failed:", error);
+          return json({ error: "Notification service temporarily unavailable." }, 503);
+        }
+
+        const { data: accommodation, error: accommodationError } = await admin
+          .from("accommodations")
+          .select("name,slug")
+          .eq("id", inquiry.accommodation_id)
+          .maybeSingle();
+        if (accommodationError || !accommodation) {
+          console.error("Room enquiry accommodation lookup failed:", accommodationError);
+          return json({ error: "Accommodation could not be loaded." }, 503);
+        }
+        let registeredEmail = typeof claims?.email === "string" ? claims.email : "";
+        if (!registeredEmail) {
+          const { data: userData, error: userError } = await admin.auth.admin.getUserById(userId);
+          if (userError) {
+            console.error("Room enquiry user lookup failed:", userError);
+            return json({ error: "Notification service temporarily unavailable." }, 503);
+          }
+          registeredEmail = userData.user?.email ?? "";
+        }
+        const replyTo = isEmail(registeredEmail) ? registeredEmail : undefined;
+        const subject = `New room enquiry - ${String(accommodation.name).replace(/[\r\n]+/g, " ").slice(0, 160)}`;
+        const text = [
+          "New accommodation availability request",
+          "",
+          `Enquiry reference: ${inquiry.id}`,
+          `Registered email: ${replyTo || "Unavailable"}`,
+          `Accommodation: ${accommodation.name}`,
+          `Accommodation key: ${accommodation.slug}`,
+          `Preferred room type: ${inquiry.room_type || "Not provided"}`,
+          `Check-in: ${inquiry.check_in_date || "Not provided"}`,
+          `Check-out: ${inquiry.check_out_date || "Not provided"}`,
+          `Submitted: ${inquiry.created_at}`,
+          "",
+          "Student message:",
+          inquiry.message || "Not provided",
+        ].join("\n");
+        try {
+          const result = await sendEmail({
+            apiKey: resendApiKey,
+            from: fromEmail,
+            replyTo,
+            subject,
+            text,
+            html: `<div style="font-family:Arial,sans-serif;color:#11162b"><h2>New room enquiry</h2><pre style="white-space:pre-wrap;font:inherit">${escapeHtml(text)}</pre></div>`,
+            idempotencyKey: `wellyura/housing-inquiry/${inquiry.id}`,
+          });
+          if (!result.id) throw new Error("Resend email ID is missing.");
+          const { error: recordError } = await admin
+            .from("housing_inquiry_email_deliveries")
+            .insert({ inquiry_id: inquiry.id, resend_email_id: result.id });
+          if (recordError && recordError.code !== "23505") {
+            console.error("Room enquiry notification history write failed:", recordError);
+            return json({ error: "Email accepted, but notification history could not be saved." }, 503);
+          }
+          return json({ ok: true, email_id: result.id });
+        } catch (error) {
+          console.error("Room enquiry notification failed:", error);
+          return json({ error: "Enquiry saved, but email notification could not be sent." }, 500);
+        }
+      }
+
+      return json({ error: "Unknown enquiry type.",
         },
         400,
       );
