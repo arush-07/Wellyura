@@ -4,6 +4,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { AccommodationFilterList } from "@/components/accommodation-filter-list";
+import { AccommodationCatalogueStructuredData } from "@/components/accommodation-seo";
+
+const catalogueTitle = "Student Accommodation Abroad: Housing Near Universities";
+const catalogueDescription = "Compare student accommodation near universities, including London en-suite rooms, studios and homestays. Explore rent, facilities and locations.";
 import { accommodations } from "@/lib/accommodations";
 
 type SearchParams = Promise<
@@ -26,10 +30,22 @@ export async function generateMetadata({
     alternates: {
       canonical: "/accommodation",
     },
-    title:
-      "Student Accommodation Abroad: Housing Near Universities",
-    description:
-      "Explore student accommodation near universities and study destinations. Compare location, cost, amenities and campus commute context with Wellyura.",
+    title: catalogueTitle,
+    description: catalogueDescription,
+    openGraph: {
+      type: "website",
+      url: "/accommodation",
+      siteName: "Wellyura",
+      title: `${catalogueTitle} | Wellyura`,
+      description: catalogueDescription,
+      images: [{ url: "/opengraph-image.png", alt: "Wellyura" }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${catalogueTitle} | Wellyura`,
+      description: catalogueDescription,
+      images: ["/twitter-image.png"],
+    },
     robots: query
       ? {
           index: false,
@@ -52,6 +68,7 @@ export default async function AccommodationPage({
 
   return (
     <>
+      {!initialQuery && <AccommodationCatalogueStructuredData path="/accommodation" title={catalogueTitle} description={catalogueDescription} />}
       <section data-wellyura-balanced-surface="accommodation" className="page-hero accommodation-page-hero">
         <div data-wellyura-balanced-hero="accommodation" className="shell">
           <div>

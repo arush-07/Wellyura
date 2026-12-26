@@ -44,38 +44,44 @@ export function buildAccommodationMetadata(stay: AccommodationDetail): Metadata 
   let title = `${stay.name} | Student Accommodation in ${stay.city}`;
   let description = concise(`${stay.name} in ${stay.city}. ${stay.description}`);
 
+  const parent = parentFor(stay);
+  const weekly = typeof stay.priceCad === "number" && Number.isFinite(stay.priceCad) && stay.priceCad > 0
+    ? `\u00a3${stay.priceCad}/week` : null;
+  const fullYear = weekly ? `2027-28 from ${weekly} (51 weeks).` : "2027-28 price on request.";
+  const roomFullYear = weekly ? `2027-28: ${weekly} (51 weeks).` : "2027-28 price on request.";
+
   if (stay.slug === "ealing-residence") {
     title = "Ealing Residence | Student Accommodation in North Acton";
-    description = "Explore Ealing Residence in North Acton, London. Compare furnished en-suite rooms and studios, gym, study spaces, weekly rates and tenancy options.";
+    description = "Explore Ealing Residence in North Acton, London. Compare en-suite rooms, studios, gym, study spaces and advertised 2026-27 tenancy rates.";
   } else if (stay.slug === "highbury-residence") {
     title = "Highbury I Residence | Student Accommodation in Holloway";
-    description = "Explore nine room types at Highbury I Residence near Holloway Road station, with gym, cinema and study spaces. 2027–28 full-year rates from £375/week.";
-  } else if (parentFor(stay)?.slug === "highbury-residence") {
-    const room = stay.name.replace(/^Highbury I Residence\s*-\s*/i, "");
+    description = concise(`Highbury I Residence in Holloway, London. ${fullYear} Compare en-suites, studios, gym and study spaces.`);
+  } else if (parent?.slug === "highbury-residence") {
+    const room = stay.name.replace(/^Highbury I Residence\s*[-\u2013\u2014]\s*/i, "");
     title = `Highbury I Residence: ${room}`;
-    description = concise(`${room} in Holloway, London. Private bathroom. ${stay.priceCad === null ? "2027–28 price on request." : `2027–28 full-year rate £${stay.priceCad}/week.`}`);
+    description = concise(`${roomFullYear} ${room} at Highbury I Residence, Holloway, London. Private bathroom.`);
   } else if (stay.slug === "aldgate-residence") {
     title = "Aldgate Residence | Student Studios in East London";
-    description = "Explore six studio types at Aldgate Residence in East London, with private kitchens and bathrooms, a gym and study areas. Published weekly rates from £541.";
-  } else if (parentFor(stay)?.slug === "aldgate-residence") {
-    const room = stay.name.replace(/^Aldgate Residence\s*-\s*/i, "");
+    description = concise(`Aldgate Residence, East London. ${weekly ? `2027-28 from ${weekly} (51 weeks).` : "Enquire for rates."} Six studio types, private kitchens and bathrooms; gym and study spaces.`);
+  } else if (parent?.slug === "aldgate-residence") {
+    const room = stay.name.replace(/^Aldgate Residence\s*[-\u2013\u2014]\s*/i, "");
     title = `Aldgate Residence: ${room}`;
-    description = concise(`${room} at Aldgate Residence, East London. 17–18 m², private kitchen and bathroom. ${stay.priceCad === null ? "Price on request." : `Advertised 2027–2028 rate from £${stay.priceCad}/week.`}`);
+    description = concise(`${roomFullYear} ${room} at Aldgate Residence, East London. Private kitchen and bathroom.`);
   } else if (stay.slug === "station-court-residence") {
     title = "Station Court Residence | Student Accommodation in Tottenham";
-    description = "Explore Station Court Residence in Tottenham, London. Compare three furnished en-suite room types and advertised 2027-2028 weekly rates from £255.";
-  } else if (parentFor(stay)?.slug === "station-court-residence") {
-    const room = stay.name.replace(/^Station Court Residence\s*-\s*/i, "");
+    description = concise(`Station Court Residence, Tottenham, London. ${weekly ? `2027-28 from ${weekly} (51 weeks).` : "Enquire for rates."} Three en-suite room types near Seven Sisters station.`);
+  } else if (parent?.slug === "station-court-residence") {
+    const room = stay.name.replace(/^Station Court Residence\s*[-\u2013\u2014]\s*/i, "");
     title = `Station Court Residence: ${room}`;
-    description = concise(`${room} at Station Court Residence in Tottenham, London. 11 m², private bathroom and shared kitchen. Advertised 2027-2028 rate from £${stay.priceCad}/week.`);
+    description = concise(`${roomFullYear} ${room} at Station Court Residence, Tottenham, London. Private bathroom and shared kitchen.`);
   } else if (stay.slug === "disraeli-homestay") {
     title = "Disraeli Homestay | Student Accommodation in London";
     description = "Compare seven room options at Disraeli Homestay in London, including an en-suite option. Explore photos, monthly rent and facilities before enquiring.";
-  } else if (parentFor(stay)?.slug === "ealing-residence") {
-    const room = stay.name.replace(/^Ealing Residence\s*-\s*/i, "");
+  } else if (parent?.slug === "ealing-residence") {
+    const room = stay.name.replace(/^Ealing Residence\s*[-\u2013\u2014]\s*/i, "");
     title = `Ealing Residence: ${room.replace("Standard View", "Standard").replace("Lower Level", "Lower").replace("Mid Level", "Mid")}`;
-    description = concise(`${room} at Ealing Residence, North Acton, London. ${stay.description}`);
-  } else if (parentFor(stay)?.slug === "disraeli-homestay") {
+    description = concise(`${room} at Ealing Residence, North Acton, London. View advertised 2026-27 tenancy rates and room facilities.`);
+  } else if (parent?.slug === "disraeli-homestay") {
     title = `${stay.name} | London Homestay`;
     description = concise(`${stay.name} in London. ${stay.description}`);
   }
@@ -120,6 +126,7 @@ export function AccommodationStructuredData({ stay, description, images, address
     name: stay.name,
     url,
     description,
+    mainEntityOfPage: { "@type": "WebPage", "@id": url },
     image: [...new Set(images.filter(Boolean))].map(absolute),
     address: address || {
       "@type": "PostalAddress",
@@ -131,6 +138,41 @@ export function AccommodationStructuredData({ stay, description, images, address
       "@id": `${absolute(`/accommodation/${parent.slug}`)}#accommodation`,
       name: parent.name,
       url: absolute(`/accommodation/${parent.slug}`),
+    } } : {}),
+  };
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{
+    __html: JSON.stringify(data).replace(/</g, "\\u003c"),
+  }} />;
+}
+
+export function AccommodationCatalogueStructuredData({ path, title, description, stays }: {
+  path: "/accommodation" | "/accommodation/london";
+  title: string;
+  description: string;
+  stays?: readonly Pick<AccommodationDetail, "name" | "slug">[];
+}) {
+  const url = absolute(path);
+  const data = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": url,
+    url,
+    name: title,
+    description,
+    ...(stays ? { mainEntity: {
+      "@type": "ItemList",
+      "@id": `${url}#properties`,
+      numberOfItems: stays.length,
+      itemListElement: stays.map((stay, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        item: {
+          "@type": "WebPage",
+          "@id": absolute(`/accommodation/${stay.slug}`),
+          url: absolute(`/accommodation/${stay.slug}`),
+          name: stay.name,
+        },
+      })),
     } } : {}),
   };
   return <script type="application/ld+json" dangerouslySetInnerHTML={{

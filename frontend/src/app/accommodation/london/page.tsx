@@ -3,12 +3,13 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { BreadcrumbStructuredData } from "@/components/breadcrumb-structured-data";
+import { AccommodationCatalogueStructuredData } from "@/components/accommodation-seo";
 import { accommodations } from "@/lib/accommodations";
 import { groupAccommodationListings } from "@/lib/accommodation-groups";
 import { formatAccommodationPrice } from "@/lib/accommodation-pricing";
 
 const title = "Student Accommodation in London";
-const description = "Compare student accommodation in London, including furnished en-suite rooms, studios and homestays. Explore rent, amenities and locations with Wellyura.";
+const description = "Compare London student accommodation in North Acton, Tottenham, Aldgate and Holloway, plus homestays. Explore en-suite rooms, studios, rent and tenancy options.";
 
 export const metadata: Metadata = {
   title,
@@ -21,8 +22,9 @@ export const metadata: Metadata = {
     url: "/accommodation/london",
     siteName: "Wellyura",
     locale: "en_GB",
+    images: [{ url: "/opengraph-image.png", alt: "Wellyura" }],
   },
-  twitter: { card: "summary_large_image", title: `${title} | Wellyura`, description },
+  twitter: { card: "summary_large_image", title: `${title} | Wellyura`, description, images: ["/twitter-image.png"] },
   robots: { index: true, follow: true },
 };
 
@@ -35,6 +37,7 @@ export default function LondonAccommodationPage() {
   stays.sort((a, b) => order(a.slug) - order(b.slug));
   return (
     <div className="london-seo-page">
+      <AccommodationCatalogueStructuredData path="/accommodation/london" title={title} description={description} stays={stays} />
       <BreadcrumbStructuredData items={[
         { name: "Accommodation", path: "/accommodation" },
         { name: "London", path: "/accommodation/london" },
@@ -65,7 +68,8 @@ export default function LondonAccommodationPage() {
                 <span className="london-seo-type">{stay.type}</span>
                 <h3>{stay.name}</h3>
                 <strong>{stay.roomCount ? "From " : ""}{formatAccommodationPrice(stay.priceCad, stay.country)} / {stay.billingPeriod}</strong>
-                {stay.slug === "highbury-residence" && <p>2027–2028 full-year rate (51 weeks)</p>}
+                {stay.slug === "ealing-residence" && <p>Advertised 2026-2027 rates; tenancy terms apply.</p>}
+                {["station-court-residence", "aldgate-residence", "highbury-residence"].includes(stay.slug) && <p>2027-2028 full-year rate (51 weeks)</p>}
                 <p>{stay.roomCount ? `${stay.roomCount} room options` : stay.genderPolicy}</p>
                 <span className="london-seo-card-cta">View property details &rarr;</span>
               </div>
