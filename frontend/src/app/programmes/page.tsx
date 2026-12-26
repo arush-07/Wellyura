@@ -1,4 +1,4 @@
-﻿import { CatalogIllustration } from "@/components/catalog-illustration";
+import { CatalogIllustration } from "@/components/catalog-illustration";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -142,14 +142,14 @@ export default async function ProgrammesPage({
 
   return (
     <>
-      <section className="page-hero">
-        <div className="shell page-hero-grid catalog-hero-shell">
+      <section data-wellyura-balanced-surface="programmes" className="page-hero">
+        <div data-wellyura-balanced-hero="programmes" className="shell page-hero-grid catalog-hero-shell">
           <div data-catalog-copy="heading">
             <span className="eyebrow">
               Programme catalogue
             </span>
 
-            <h1>
+            <h1 data-wellyura-wide-page="programmes">
               Explore study abroad
               <br />
               <em>programmes.</em>

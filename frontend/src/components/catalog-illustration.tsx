@@ -1,6 +1,9 @@
-type CatalogKind = "universities" | "programmes" | "countries";
+type CatalogKind = "universities" | "programmes" | "countries" | "accommodation" | "london" | "referral";
 
 const content = {
+  accommodation: { labels: ["REST", "STUDY", "LIVE", "BELONG"], tagline: "MAKE YOURSELF AT HOME.", description: "Student home with bedroom, study and living spaces" },
+  london: { labels: ["STUDY", "EXPLORE", "LIVE", "BELONG"], tagline: "MAKE LONDON YOUR HOME.", description: "London skyline with Big Ben and the London Eye" },
+  referral: { labels: ["SHARE", "CONNECT", "INVITE", "REWARD"], tagline: "GOOD THINGS ARE BETTER SHARED.", description: "Gift representing the referral programme" },
   universities: { labels: ["LEARN", "RESEARCH", "CAMPUS", "GROW"], tagline: "MORE THAN A DEGREE.", description: "University building representing learning, research, campus life and growth" },
   programmes: { labels: ["SUBJECT", "SKILLS", "PATH", "FUTURE"], tagline: "SHAPE YOUR STUDY PATH.", description: "Open book and graduation cap representing academic pathways" },
   countries: { labels: ["LIVE", "EXPLORE", "STUDY", "BELONG"], tagline: "FIND YOUR NEXT DESTINATION.", description: "Symbolic connected globe representing international study destinations" },
@@ -86,17 +89,94 @@ function CountryArt() {
   );
 }
 
+function HomeArt() {
+  return (
+    <g stroke="#11162b" strokeWidth="2.8" strokeLinejoin="round" strokeLinecap="round">
+      <g className="catalog-art-stage catalog-art-step-1">
+        <path d="M150 133 H310 V235 H150 Z" fill="#fffaf1" />
+        <path d="M215 133 V235 M150 184 H310 M140 235 H320" fill="none" />
+        <path d="M265 94 V64 H283 V110" fill="#eebda8" />
+        <path d="M132 134 L230 55 L328 134 L315 144 L230 75 L145 144 Z" fill="#11162b" />
+        <circle cx="230" cy="111" r="12" fill="#eebda8" />
+        <path d="M218 111 H242 M230 99 V123" fill="none" />
+      </g>
+      <g className="catalog-art-stage catalog-art-step-2">
+        <rect x="158" y="147" width="48" height="24" rx="3" fill="#d4e7ae" />
+        <rect x="161" y="150" width="17" height="10" rx="2" fill="#fffaf1" />
+        <path d="M158 171 H206 M158 171 V178 M206 171 V178" fill="none" />
+        <rect x="240" y="145" width="33" height="20" rx="2" fill="#eebda8" />
+        <path d="M256 165 V171 M230 171 H289 M234 171 V180 M285 171 V180" fill="none" />
+      </g>
+      <g className="catalog-art-stage catalog-art-step-3">
+        <rect x="159" y="194" width="45" height="31" rx="3" fill="#e7e5da" />
+        <circle cx="171" cy="204" r="5" fill="#fffaf1" /><circle cx="191" cy="204" r="5" fill="#fffaf1" />
+        <path d="M165 215 H198" />
+        <rect x="235" y="195" width="52" height="26" rx="8" fill="#d4e7ae" />
+        <path d="M233 205 H290 V222 H233 Z M261 205 V222 M240 222 V228 M283 222 V228" fill="#d4e7ae" />
+      </g>
+    </g>
+  );
+}
+
+function LondonArt() {
+  return (
+    <g stroke="#11162b" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round">
+      <g className="catalog-art-stage catalog-art-step-1">
+        <path d="M162 230 V130 H200 V230 M158 130 H204 L181 96 Z" fill="#fffaf1" />
+        <path d="M172 96 V84 H190 V96 M181 84 V68" fill="#f46b49" />
+        <rect x="165" y="130" width="32" height="28" fill="#eebda8" />
+        <circle cx="181" cy="144" r="10" fill="#fffaf1" />
+        <path d="M181 138 V144 L186 147 M171 169 V220 M181 169 V220 M191 169 V220" fill="none" />
+      </g>
+      <g className="catalog-art-stage catalog-art-step-2" stroke="#4056ef" strokeWidth="2" fill="none">
+        <circle cx="279" cy="113" r="38" />
+        <path d="M241 113 H317 M279 75 V151 M252 86 L306 140 M306 86 L252 140 M279 113 L257 185 M279 113 L301 185" />
+        {Array.from({ length: 8 }, (_, i) => i * Math.PI / 4).map((a, i) => (
+          <rect key={i} x={279 + 38 * Math.cos(a) - 4} y={113 + 38 * Math.sin(a) - 3} width="8" height="6" rx="2" fill="#fffaf1" />
+        ))}
+        <circle cx="279" cy="113" r="4" fill="#f46b49" />
+      </g>
+      <g className="catalog-art-stage catalog-art-step-3">
+        <path d="M200 230 V192 H221 V176 L244 163 L267 176 V192 H302 V230 Z" fill="#fffaf1" />
+        <path d="M216 192 H285 M229 182 H259 M212 203 V218 M225 203 V218 M263 203 V218 M277 203 V218 M290 203 V218" fill="none" />
+        <path d="M234 230 V212 Q244 198 254 212 V230" fill="#d4e7ae" />
+        <path d="M147 230 H315 M149 240 Q162 235 175 240 T201 240 T227 240 T253 240 T279 240 T305 240" fill="none" />
+      </g>
+    </g>
+  );
+}
+
+function ReferralArt() {
+  return (
+    <g stroke="#11162b" strokeWidth="2.8" strokeLinejoin="round" strokeLinecap="round">
+      <g className="catalog-art-stage catalog-art-step-1">
+        <rect x="164" y="150" width="132" height="83" rx="4" fill="#d4e7ae" />
+        <rect x="152" y="118" width="156" height="34" rx="4" fill="#f46b49" />
+        <path d="M218 118 H242 V233 H218 Z" fill="#eebda8" />
+      </g>
+      <g className="catalog-art-stage catalog-art-step-2">
+        <path d="M230 118 Q168 113 181 78 Q198 52 230 118 Z M230 118 Q292 113 279 78 Q262 52 230 118 Z" fill="#eebda8" />
+      </g>
+      <g className="catalog-art-stage catalog-art-step-3" stroke="#4056ef" fill="none">
+        <path d="M151 87 V101 M144 94 H158 M309 178 V192 M302 185 H316 M295 67 L304 58" />
+      </g>
+    </g>
+  );
+}
+
 export function CatalogIllustration({ kind }: { kind: CatalogKind }) {
   const { labels, tagline, description } = content[kind];
   return (
     <svg className="catalog-illustration" viewBox="0 0 460 350" role="img" aria-label={description}>
       <circle cx="230" cy="152" r="105" fill="#e8e5da" />
       <circle cx="230" cy="152" r="125" fill="none" stroke="#c9c6ba" strokeDasharray="3 6" />
-      {kind === "universities" ? <UniversityArt /> : kind === "programmes" ? <ProgrammeArt /> : <CountryArt />}
-      <g className="catalog-art-stage catalog-art-step-4" stroke="#92948d" strokeDasharray="3 4" strokeWidth="1.2" fill="none">
-        <path d="M140 151 H48 V129 M320 151 H412 V129 M149 210 H48 V231 M311 210 H412 V231" />
+      <g transform="translate(230 152) scale(.80) translate(-230 -152)">
+        {kind === "universities" ? <UniversityArt /> : kind === "programmes" ? <ProgrammeArt /> : kind === "countries" ? <CountryArt /> : kind === "accommodation" ? <HomeArt /> : kind === "london" ? <LondonArt /> : <ReferralArt />}
       </g>
-      <g className="catalog-art-stage catalog-art-step-5" fill="#11162b" fontSize="10.5" fontWeight="700" letterSpacing="1.2" textAnchor="middle">
+      <g className="catalog-art-stage catalog-art-step-4" stroke="#92948d" strokeDasharray="3 4" strokeWidth="1.2" fill="none">
+        <path d="M96 151 H48 V129 M364 151 H412 V129 M96 210 H48 V231 M364 210 H412 V231" />
+      </g>
+      <g className="catalog-art-stage catalog-art-step-5" fill="#11162b" fontSize="10" fontWeight="700" letterSpacing=".8" textAnchor="middle">
         <text x="48" y="118">{labels[0]}</text>
         <text x="412" y="118">{labels[1]}</text>
         <text x="48" y="246">{labels[2]}</text>

@@ -1,3 +1,4 @@
+import { CatalogIllustration } from "@/components/catalog-illustration";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -48,51 +49,7 @@ export default function LondonAccommodationPage() {
           <div className="london-seo-actions"><a className="button button-dark" href="#london-properties">Explore London properties</a><Link className="button button-outline" href="/accommodation/personalised-search">Request personalised help</Link></div>
           </div>
           <div className="london-hero-art" aria-hidden="true">
-            <svg viewBox="0 0 460 320" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <circle cx="230" cy="140" r="96" fill="#e8e5da" />
-              <circle cx="230" cy="140" r="110" stroke="#b9b7ad" strokeDasharray="3 6" />
-              <g className="london-art-shape" stroke="#11162b" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round">
-                <path d="M148 213 H312" />
-                <path d="M162 211 V128 H198 V211 M158 128 H202 L180 99 Z" fill="#faf6eb" />
-                <path d="M170 99 V88 H190 V99 M180 88 V78" fill="#f46b49" />
-                <path d="M165 128 H195 V153 H165 Z" fill="#f4c2ae" />
-                <circle cx="180" cy="140.5" r="9" fill="#fffaf1" />
-                <path d="M180 135 V141 L184 144 M171 166 V202 M180 166 V202 M189 166 V202" />
-                <path d="M202 211 V182 H224 V161 L248 150 L272 161 V182 H296 V211 Z" fill="#faf6eb" />
-                <path d="M216 182 H282 M232 170 H264 M211 193 V204 M224 193 V204 M237 193 V204 M250 193 V204 M263 193 V204 M276 193 V204 M289 193 V204" />
-                <path d="M238 211 V195 Q248 181 258 195 V211" fill="#d4e7ae" />
-                <path d="M145 221 Q158 216 171 221 T197 221 T223 221 T249 221 T275 221 T301 221" stroke="#4056ef" />
-                <g stroke="#4056ef" strokeWidth="1.7" fill="none">
-  <circle cx="282" cy="108" r="28" />
-  <path d="M254 108 H310 M282 80 V136 M262.2 88.2 L301.8 127.8 M301.8 88.2 L262.2 127.8" />
-  <path d="M282 108 L278 158 M282 108 L306 158 M275 158 H309" />
-  <g fill="#faf6eb">
-    <rect x="278.5" y="77" width="7" height="6" rx="2" />
-    <rect x="306.5" y="105" width="7" height="6" rx="2" />
-    <rect x="278.5" y="133" width="7" height="6" rx="2" />
-    <rect x="250.5" y="105" width="7" height="6" rx="2" />
-    <rect x="258.7" y="85.2" width="7" height="6" rx="2" />
-    <rect x="298.3" y="85.2" width="7" height="6" rx="2" />
-    <rect x="258.7" y="124.8" width="7" height="6" rx="2" />
-    <rect x="298.3" y="124.8" width="7" height="6" rx="2" />
-  </g>
-  <circle cx="282" cy="108" r="3.5" fill="#f46b49" />
-</g>
-              </g>
-              <g className="london-art-connectors" stroke="#92948d" strokeDasharray="3 4" strokeWidth="1.3">
-                <path d="M161 125 H49 V105 M314 108 H411 V105 M157 191 H49 V211 M303 191 H411 V211" />
-              </g>
-              <g className="london-art-labels" fill="#11162b" fontSize="10" fontWeight="700" letterSpacing="1.2" textAnchor="middle">
-                <text x="49" y="94">STUDY</text>
-                <text x="411" y="94">EXPLORE</text>
-                <text x="49" y="226">LIVE</text>
-                <text x="411" y="226">BELONG</text>
-              </g>
-              <g className="london-art-tagline">
-                <path d="M215 274 H245" stroke="#f46b49" strokeWidth="3" strokeLinecap="round" />
-                <text x="230" y="299" fill="#11162b" fontSize="11" fontWeight="700" letterSpacing="1.8" textAnchor="middle">MAKE LONDON YOUR HOME.</text>
-              </g>
-            </svg>
+            <CatalogIllustration kind="london" />
           </div>
         </div>
       </section>

@@ -47,11 +47,11 @@ export default async function DiscoverPage({ searchParams }: { searchParams: Sea
 
   return (
     <>
-      <section className="page-hero">
-        <div className="shell page-hero-grid">
+      <section data-wellyura-balanced-surface="discover" className="page-hero">
+        <div data-wellyura-balanced-hero="discover" className="shell page-hero-grid">
           <div>
             <span className="eyebrow">Discover</span>
-            <h1>Discover universities<br /><em>abroad.</em></h1>
+            <h1 data-wellyura-wide-page="discover">Discover universities<br /><em>abroad.</em></h1>
           </div>
           <div>
             <p>Explore universities by institution, city or destination. Open any university to view its programmes, funding notes and fee context.</p>

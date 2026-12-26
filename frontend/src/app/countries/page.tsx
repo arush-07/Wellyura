@@ -16,9 +16,9 @@ export default function CountriesPage() {
 
   return (
     <>
-      <section className="page-hero destination-page-hero">
-        <div className="shell page-hero-grid catalog-hero-shell">
-          <div data-catalog-copy="heading"><span className="eyebrow">Study destinations</span><h1>Explore study abroad<br /><em>destinations.</em></h1></div>
+      <section data-wellyura-balanced-surface="countries" className="page-hero destination-page-hero">
+        <div data-wellyura-balanced-hero="countries" className="shell page-hero-grid catalog-hero-shell">
+          <div data-catalog-copy="heading"><span className="eyebrow">Study destinations</span><h1 data-wellyura-wide-page="countries">Explore study abroad<br /><em>destinations.</em></h1></div>
           <div data-catalog-copy="description">
             <p>Explore destinations through programmes, institutions, cities and real decision context—not just rankings or postcard impressions.</p>
             <div className="destination-proof">

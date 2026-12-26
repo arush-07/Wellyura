@@ -1,3 +1,4 @@
+import { CatalogIllustration } from "@/components/catalog-illustration";
 import { AccommodationIllustration } from "@/components/accommodation-illustration";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -51,14 +52,14 @@ export default async function AccommodationPage({
 
   return (
     <>
-      <section className="page-hero accommodation-page-hero">
-        <div className="shell">
+      <section data-wellyura-balanced-surface="accommodation" className="page-hero accommodation-page-hero">
+        <div data-wellyura-balanced-hero="accommodation" className="shell">
           <div>
             <span className="eyebrow">
               Accommodation
             </span>
 
-            <h1>
+            <h1 data-wellyura-wide-page="accommodation">
               Find student accommodation
               <br />
               <em>abroad.</em>
@@ -71,7 +72,7 @@ export default async function AccommodationPage({
             amenities and campus commute context.
           </p>
           <div className="accommodation-hero-art">
-            <AccommodationIllustration />
+            <CatalogIllustration kind="accommodation" />
           </div>
         </div>
 

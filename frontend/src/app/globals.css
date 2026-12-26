@@ -6550,3 +6550,146 @@ body:has(.home-accommodation-section) .home-referral-art {
 @media (prefers-reduced-motion: reduce) {
   .london-hero-art svg > g { animation: none !important; }
 }
+
+/* Wellyura shared catalogue width v1 */
+/* Match the homepage's desktop header on every route. */
+@media (min-width: 1320px) {
+  body .site-header .header-inner.shell {
+    width: min(1800px, 90vw) !important;
+    max-width: none !important;
+  }
+  body .site-header .header-inner {
+    column-gap: clamp(16px, 2vw, 36px) !important;
+  }
+  body .site-header .desktop-nav {
+    gap: clamp(12px, 1.6vw, 32px) !important;
+  }
+}
+@media (min-width: 1600px) {
+  body .site-header .header-inner {
+    grid-template-columns: auto minmax(0, 1fr) auto !important;
+    column-gap: 36px !important;
+  }
+  body .site-header .desktop-nav {
+    width: 100% !important;
+    min-width: 0;
+    justify-self: stretch !important;
+    justify-content: space-evenly !important;
+    gap: 16px !important;
+  }
+  body .site-header .desktop-nav a { font-size: .95rem !important; white-space: nowrap; }
+  body .site-header .header-actions { gap: 16px !important; flex-shrink: 0; }
+}
+/* Scope content to the six catalogue/referral pages, not detail pages. */
+body:has([data-wellyura-wide-page]) .shell:not(.site-header *, .site-footer *) {
+  width: min(1800px, 90vw) !important;
+  max-width: none !important;
+  margin-inline: auto;
+}
+body:has([data-wellyura-wide-page]) .section {
+  padding-block: clamp(40px, 4vw, 64px) !important;
+}
+body:has([data-wellyura-wide-page]) .page-hero {
+  padding-block-start: clamp(32px, 3.5vw, 56px) !important;
+}
+/* Keep bottom clearance for catalogue search bars that straddle the hero. */
+body:has([data-wellyura-wide-page="accommodation"]) .accommodation-page-hero {
+  padding-block-end: 40px !important;
+}
+body:has([data-wellyura-wide-page]) .section-heading { margin-bottom: 28px; }
+body:has([data-wellyura-wide-page]) .section-heading h2 { max-width: 1080px !important; }
+body:has([data-wellyura-wide-page]) :is(.page-hero-grid, .catalog-hero-shell) > * { min-width: 0; }
+body:has([data-wellyura-wide-page]) :is(.university-grid, .country-grid, .programme-list, .accommodation-grid) > * { min-width: 0; }
+@media (min-width: 1440px) {
+  body:has([data-wellyura-wide-page]) :is(.university-grid, .country-grid) {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 20px !important;
+  }
+  body:has([data-wellyura-wide-page]) .university-grid .university-card {
+    min-height: 340px !important;
+    padding: 18px !important;
+    overflow-wrap: anywhere;
+  }
+  body:has([data-wellyura-wide-page]) .country-grid .country-card {
+    min-height: 265px !important;
+    padding: 20px !important;
+    overflow-wrap: anywhere;
+  }
+}
+/* Retain programme filters and accommodation card layout. */
+body:has([data-wellyura-wide-page="programmes"]) .programme-list > * { max-width: 100%; overflow-wrap: anywhere; }
+/* Referral copy uses the same outer alignment, but readable line lengths. */
+body:has([data-wellyura-wide-page="refer-and-earn"]) .prose-shell {
+  width: min(1800px, 90vw) !important;
+  max-width: none !important;
+  margin-inline: auto !important;
+  padding-block: clamp(36px, 4vw, 64px) !important;
+  overflow-wrap: anywhere;
+}
+body:has([data-wellyura-wide-page="refer-and-earn"]) .prose-shell h1 {
+  max-width: 30ch !important;
+  font-size: clamp(2.5rem, 4.5vw, 5rem) !important;
+  line-height: 1.05;
+}
+body:has([data-wellyura-wide-page="refer-and-earn"]) .prose-shell p { max-width: 90ch; }
+@media (max-width: 767px) {
+  body:has([data-wellyura-wide-page]) .shell:not(.site-header *, .site-footer *),
+  body:has([data-wellyura-wide-page="refer-and-earn"]) .prose-shell {
+    width: calc(100% - 32px) !important;
+  }
+  body:has([data-wellyura-wide-page]) :is(.university-grid, .country-grid) {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+
+/* Wellyura balanced heroes v2 */
+/* Keep the wide shared navbar and results; limit only internal hero layouts. */
+[data-wellyura-balanced-surface],
+[data-wellyura-balanced-hero] { background: var(--paper, #f2efe4) !important; background-image: none !important; }
+body:has([data-wellyura-balanced-hero]) .page-hero { background: var(--paper, #f2efe4) !important; background-image: none !important; padding-block-start: clamp(28px, 3vw, 48px) !important; }
+body:has([data-wellyura-wide-page]) .section { padding-block: clamp(28px, 3vw, 48px) !important; }
+[data-wellyura-balanced-hero] { min-width: 0; }
+[data-wellyura-balanced-hero] > * { min-width: 0; }
+[data-wellyura-balanced-hero] h1 { font-size: clamp(2.5rem, 4.2vw, 5rem) !important; max-width: 20ch !important; line-height: 1.02 !important; }
+[data-wellyura-balanced-hero] p { max-width: 68ch; }
+[data-wellyura-balanced-hero] .catalog-illustration { max-width: 520px !important; margin-inline: auto; height: auto; }
+/* Leave the search bars in their original full-width grid rows. */
+@media (min-width: 901px) {
+  body:has([data-wellyura-wide-page]) .shell.catalog-hero-shell[data-wellyura-balanced-hero] { grid-template-columns: minmax(0, 1fr) minmax(0, 0.86fr) !important; column-gap: clamp(24px, 4vw, 68px) !important; row-gap: 10px !important; }
+  [data-wellyura-balanced-hero="accommodation"], [data-wellyura-balanced-hero="discover"] { grid-template-columns: minmax(0, 1fr) minmax(0, .86fr) !important; column-gap: clamp(24px, 4vw, 68px) !important; align-items: center; }
+  [data-wellyura-balanced-hero="accommodation"] .catalog-illustration { width: min(100%, 520px); }
+  [data-wellyura-balanced-hero] > .catalog-hero-visual { justify-self: start !important; max-width: 560px !important; }
+}
+body:has([data-wellyura-wide-page="accommodation"]) .accommodation-page-hero { padding-block-end: 28px !important; }
+body:has([data-wellyura-wide-page="countries"]) .section-heading,
+[data-wellyura-atlas-heading] { display: flex !important; flex-direction: column !important; align-items: flex-start !important; gap: 12px !important; margin-bottom: 24px !important; }
+body:has([data-wellyura-wide-page="countries"]) .section-heading h2 { margin: 0; max-width: 27ch !important; }
+body:has([data-wellyura-wide-page="countries"]) .section-heading p { max-width: 75ch; }
+/* Opacity-only stages keep the art inside the ring at every frame. */
+@keyframes wellyura-balanced-reveal { from {opacity: 0;} to {opacity: 1;} }
+.catalog-illustration .catalog-art-stage { animation-name: wellyura-balanced-reveal !important; }
+.london-seo-page .shell { width: min(1800px, 90vw); }
+.london-seo-hero > .shell { grid-template-columns: minmax(0, 1fr) minmax(0, .86fr); column-gap: clamp(24px, 4vw, 68px); }
+.london-seo-page .london-seo-hero { padding-block: 32px 20px; }
+.london-seo-page .london-seo-section { padding-block: 32px; }
+.london-hero-art .catalog-illustration { width: 100%; max-width: 520px; }
+body:has([data-wellyura-wide-page="refer-and-earn"]) .prose-shell { padding-block: clamp(28px, 3vw, 48px) !important; }
+.wellyura-referral-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0,.86fr); gap: clamp(24px, 4vw, 68px); align-items: center; }
+.wellyura-referral-copy { min-width: 0; }
+body:has([data-wellyura-wide-page="refer-and-earn"]) .wellyura-referral-copy h1 { max-width: 19ch !important; font-size: clamp(2.5rem, 4.4vw, 5rem) !important; margin-block: 16px 24px; }
+.wellyura-referral-visual { min-width: 0; display: grid; place-items: center; }
+.wellyura-referral-visual .catalog-illustration { max-width: 520px; width: 100%; }
+.wellyura-referral-steps { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; margin-block: 32px 24px; }
+.wellyura-referral-steps > div { border: 1px solid #d8d5ca; border-radius: 18px; padding: 22px; background: #fffdf7; }
+.wellyura-referral-steps span { font-size: .8rem; font-weight: 800; color: #4056ef; letter-spacing: .12em; }
+.wellyura-referral-steps h3 { margin: 10px 0 8px; font-size: 1.3rem; }
+.wellyura-referral-steps p { margin: 0; line-height: 1.6; }
+.wellyura-referral-details { max-width: 100%; }
+.wellyura-referral-details h2 { margin-block: 28px 12px; }
+@media (max-width: 900px) {
+  [data-wellyura-balanced-hero] h1 { font-size: clamp(2rem, 6.5vw, 3.6rem) !important; }
+  .london-seo-hero > .shell, .wellyura-referral-hero { grid-template-columns: minmax(0,1fr); gap: 16px; }
+  .wellyura-referral-visual .catalog-illustration, .london-hero-art .catalog-illustration { max-width: 400px; }
+  .wellyura-referral-steps { grid-template-columns: minmax(0,1fr); gap: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .catalog-illustration .catalog-art-stage { animation: none !important; opacity: 1; } }

@@ -43,11 +43,11 @@ export default async function UniversitiesPage({ searchParams }: { searchParams:
 
   return (
     <>
-      <section className="page-hero">
-        <div className="shell page-hero-grid catalog-hero-shell">
+      <section data-wellyura-balanced-surface="universities" className="page-hero">
+        <div data-wellyura-balanced-hero="universities" className="shell page-hero-grid catalog-hero-shell">
           <div data-catalog-copy="heading">
             <span className="eyebrow">University catalogue</span>
-            <h1>
+            <h1 data-wellyura-wide-page="universities">
               Explore universities
               <br />
               <em>abroad.</em>
