@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, Bath, BedDouble, BookOpen, Check, CookingPot, Gift, MapPin, Thermometer, UsersRound, WashingMachine, Wifi } from "lucide-react";
 import { BreadcrumbStructuredData } from "@/components/breadcrumb-structured-data";
+import { accommodationBreadcrumbs, AccommodationStructuredData } from "@/components/accommodation-seo";
 import { PropertyGallery, type PropertyPhoto } from "@/components/property-gallery";
 import { PropertySectionNav } from "@/components/property-section-nav";
 import { formatAccommodationPrice } from "@/lib/accommodation-pricing";
@@ -30,7 +31,7 @@ function getPhotos(rooms: Accommodation[]): PropertyPhoto[] {
   const add = (room: Accommodation, src: string, index: number) => {
     if (!src || seen.has(src)) return;
     seen.add(src);
-    result.push({ src, alt: `${room.name} - photo ${index + 1}` });
+    result.push({ src, alt: `${room.name} in ${room.city} - photo ${index + 1}` });
   };
   rooms.forEach((room) => { if (room.images[0]) add(room, room.images[0], 0); });
   rooms.forEach((room) => room.images.forEach((src, index) => add(room, src, index)));
@@ -65,15 +66,15 @@ export function GroupedProperty({ property, rooms, about, galleryPhotos, commonA
 
   return (
     <>
-      <BreadcrumbStructuredData items={[
-        { name: "Accommodation", path: "/accommodation" },
-        { name: property.name, path: `/accommodation/${property.slug}` },
-      ]} />
+      <BreadcrumbStructuredData items={accommodationBreadcrumbs(property)} />
+      <AccommodationStructuredData stay={property} description={about} images={photos.map((photo) => photo.src)} address={address} grouped />
       <div className="grouped-property-page">
         <div className="grouped-property-breadcrumb">
           <Link href="/accommodation"><ArrowLeft size={15} aria-hidden="true" /> Accommodation</Link>
           <span aria-hidden="true">/</span>
-          <span>{property.city}</span>
+          {accommodationBreadcrumbs(property).some((item) => item.path === "/accommodation/london") ? (
+            <Link href="/accommodation/london">{property.city}</Link>
+          ) : <span>{property.city}</span>}
           <span aria-hidden="true">/</span>
           <span>{property.name}</span>
         </div>
@@ -126,7 +127,7 @@ export function GroupedProperty({ property, rooms, about, galleryPhotos, commonA
           <div className="grouped-room-grid">
             {rooms.map((room) => (
               <Link className="grouped-room-card" href={`/accommodation/${room.slug}`} key={room.slug}>
-                {room.images[0] && <div className="grouped-room-image"><Image src={room.images[0]} alt={room.name} fill sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw" /></div>}
+                {room.images[0] && <div className="grouped-room-image"><Image src={room.images[0]} alt={`${room.name} in ${room.city}`} fill sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw" /></div>}
                 <div className="grouped-room-content">
                   <h3>{room.name}</h3>
                   <strong>{room.billingPeriod === "week" ? "From " : ""}{formatAccommodationPrice(room.priceCad, room.country)} / {room.billingPeriod}</strong>

@@ -4,7 +4,9 @@ import { EalingProperty } from "@/components/ealing-property";
 import { EalingTenancyPricing } from "@/components/ealing-tenancy-pricing";
 import { PropertyGallery } from "@/components/property-gallery";
 import { getEalingRoomDetails, ealingRateNote } from "@/lib/ealing-residence";
+import { Fragment } from "react";
 import { BreadcrumbStructuredData } from "@/components/breadcrumb-structured-data";
+import { accommodationBreadcrumbs, AccommodationStructuredData, buildAccommodationMetadata } from "@/components/accommodation-seo";
 import { formatAccommodationPrice } from "@/lib/accommodation-pricing";
 import type { Metadata } from "next";
 
@@ -55,13 +57,7 @@ export async function generateMetadata({
     };
   }
 
-  return {
-    title: `${stay.name}: Student Accommodation in ${stay.city}`,
-    description: `${stay.description} Explore this ${stay.type.toLowerCase()} student accommodation in ${stay.city} with location, amenities and housing details on Wellyura.`,
-    alternates: {
-      canonical: `/accommodation/${stay.slug}`,
-    },
-  };
+  return buildAccommodationMetadata(stay);
 }
 
 export default async function AccommodationDetailPage({
@@ -87,12 +83,8 @@ export default async function AccommodationDetailPage({
 
   return (
     <>
-      <BreadcrumbStructuredData
-        items={[
-          { name: "Accommodation", path: "/accommodation" },
-          { name: stay.name, path: `/accommodation/${stay.slug}` },
-        ]}
-      />
+      <BreadcrumbStructuredData items={accommodationBreadcrumbs(stay)} />
+      <AccommodationStructuredData stay={stay} description={stay.description} images={ealingRoom ? stay.images : stay.images.slice(1)} />
       <section className={`entity-hero${ealingRoom ? " ealing-room-hero" : ""}`}>
         <div className="shell">
           <div className="entity-breadcrumb">
@@ -101,8 +93,13 @@ export default async function AccommodationDetailPage({
               Accommodation
             </Link>
 
+            {accommodationBreadcrumbs(stay).slice(1, -1).map((item) => (
+              <Fragment key={item.path}>
+                <span>/</span>
+                <Link href={item.path}>{item.name}</Link>
+              </Fragment>
+            ))}
             <span>/</span>
-
             <strong>{stay.name}</strong>
           </div>
 
@@ -135,7 +132,7 @@ export default async function AccommodationDetailPage({
         {ealingRoom ? (
           <>
             <Link href="/accommodation/ealing-residence" className="button button-outline">Back to Ealing Residence</Link>
-            <PropertyGallery photos={stay.images.map((src, index) => ({ src, alt: `${stay.name} - representative photo ${index + 1}` }))} name={stay.name} />
+            <PropertyGallery photos={stay.images.map((src, index) => ({ src, alt: `${stay.name} in ${stay.city} - representative photo ${index + 1}` }))} name={stay.name} />
             <p className="grouped-property-note">Representative room photographs; exact layout and view may vary.</p>
           </>
         ) : (
@@ -145,9 +142,7 @@ export default async function AccommodationDetailPage({
               <Image
                 className="stay-image"
                 src={image}
-                alt={`${stay.name} view ${
-                  index + 1
-                }`}
+                alt={`${stay.name} in ${stay.city} - photo ${index + 1}`}
                 width={900}
                 height={600}
                 key={image}
