@@ -1,3 +1,4 @@
+import { AccommodationIllustration } from "@/components/accommodation-illustration";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -50,7 +51,7 @@ export default async function AccommodationPage({
 
   return (
     <>
-      <section className="page-hero">
+      <section className="page-hero accommodation-page-hero">
         <div className="shell">
           <div>
             <span className="eyebrow">
@@ -69,6 +70,9 @@ export default async function AccommodationPage({
             Browse curated listings with location, cost,
             amenities and campus commute context.
           </p>
+          <div className="accommodation-hero-art">
+            <AccommodationIllustration />
+          </div>
         </div>
       </section>
 

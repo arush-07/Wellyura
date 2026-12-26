@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useMemo, useState } from "react";
 import Image from "next/image";
@@ -7,6 +7,8 @@ import { useRouter } from "next/navigation";
 import { MapPin } from "lucide-react";
 import { formatAccommodationPrice } from "@/lib/accommodation-pricing";
 import { createClient } from "@/lib/supabase/client";
+
+import { groupAccommodationListings } from "@/lib/accommodation-groups";
 
 type AccommodationItem = {
   slug: string;
@@ -139,6 +141,8 @@ export function AccommodationFilterList({
     ],
   );
 
+  const visibleStays = groupAccommodationListings(filteredStays);
+
   function clearFilters() {
     setSearchQuery("");
     setSelectedCountry("");
@@ -169,7 +173,7 @@ export function AccommodationFilterList({
         <p className="eyebrow">Filter stays</p>
         <h2>Browse by country, city, type and gender</h2>
         <p>
-          Showing {filteredStays.length} of {stays.length} accommodation
+          Showing {visibleStays.length} of {groupAccommodationListings(stays).length} accommodation
           options.
         </p>
       </div>
@@ -258,9 +262,9 @@ export function AccommodationFilterList({
         </button>
       </div>
 
-      {filteredStays.length > 0 ? (
+      {visibleStays.length > 0 ? (
         <div className="accommodation-grid">
-          {filteredStays.map((stay, index) => (
+          {visibleStays.map((stay, index) => (
             <article
               className="university-card accommodation-card accommodation-card-link"
               key={stay.slug}
@@ -276,6 +280,11 @@ export function AccommodationFilterList({
                 }
               }}
             >
+              {stay.roomCount && (
+                <span className="accommodation-room-count">
+                  {stay.roomCount} Room Options
+                </span>
+              )}
               <Image
                 src={stay.images[0]}
                 alt={stay.name}
@@ -295,7 +304,7 @@ export function AccommodationFilterList({
                 </p>
 
                 <p className="accommodation-price">
-                  {formatAccommodationPrice(stay.priceCad, stay.country)} /{" "}
+                  {stay.roomCount ? "From " : ""}{formatAccommodationPrice(stay.priceCad, stay.country)} /{" "}
                   {stay.billingPeriod}
                 </p>
 

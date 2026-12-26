@@ -1,3 +1,5 @@
+import { DisraeliProperty } from "@/components/disraeli-property";
+import { getDisraeliProperty } from "@/lib/accommodation-groups";
 import { BreadcrumbStructuredData } from "@/components/breadcrumb-structured-data";
 import { formatAccommodationPrice } from "@/lib/accommodation-pricing";
 import type { Metadata } from "next";
@@ -35,7 +37,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
 
-  const stay = accommodations.find(
+  const stay = slug === "disraeli-homestay" ? getDisraeliProperty() : accommodations.find(
     (item) => item.slug === slug,
   );
 
@@ -67,13 +69,15 @@ export default async function AccommodationDetailPage({
 }) {
   const { slug } = await params;
 
-  const stay = accommodations.find(
+  const stay = slug === "disraeli-homestay" ? getDisraeliProperty() : accommodations.find(
     (item) => item.slug === slug,
   );
 
   if (!stay) {
     notFound();
   }
+
+  if (slug === "disraeli-homestay") return <DisraeliProperty />;
 
   return (
     <>
@@ -207,4 +211,3 @@ export default async function AccommodationDetailPage({
     </>
   );
 }
-

@@ -1,3 +1,4 @@
+import { groupAccommodationListings } from "@/lib/accommodation-groups";
 import { HomeStructuredData } from "@/components/home-structured-data";
 import Image from "next/image";
 import Link from "next/link";
@@ -66,7 +67,7 @@ export default function HomePage() {
       shouldIndexProgramme(programme.slug, programme.name),
     )
     .slice(0, 6);
-  const featuredAccommodations = accommodations.slice(0, 4);
+  const featuredAccommodations = groupAccommodationListings(accommodations).slice(0, 4);
 
   return (
     <>
@@ -246,6 +247,11 @@ export default function HomePage() {
               key={stay.slug}
             >
               <article className="university-card accommodation-card">
+                {stay.roomCount && (
+                  <span className="accommodation-room-count">
+                    {stay.roomCount} Room Options
+                  </span>
+                )}
                 <Image
                   src={stay.images[0]}
                   alt={stay.name}
@@ -265,7 +271,7 @@ export default function HomePage() {
                   </p>
 
                   <p className="accommodation-price">
-                    {formatAccommodationPrice(
+                    {stay.roomCount ? "From " : ""}{formatAccommodationPrice(
                       stay.priceCad,
                       stay.country,
                     )}{" "}

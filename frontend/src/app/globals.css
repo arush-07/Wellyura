@@ -5690,3 +5690,157 @@ html {
   color: var(--ink-soft);
   line-height: 1.7;
 }
+
+.accommodation-card:has(> .accommodation-room-count) {
+  position: relative;
+}
+
+.accommodation-room-count {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 2;
+  padding: 9px 14px;
+  border-radius: 8px;
+  background: #11162b;
+  color: #d4f477;
+  font-size: .85rem;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(0,0,0,.18);
+}
+
+.accommodation-room-count {
+  top: 24px;
+  right: 24px;
+  padding: 12px 20px;
+  border: 2px solid #11162b;
+  border-radius: 50px;
+  background: #d4f477;
+  color: #11162b;
+  font-size: 1rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  box-shadow: 0 5px 18px rgba(0,0,0,.25);
+}
+
+.accommodation-room-count {
+  top: 24px;
+  right: 24px;
+  padding: 12px 18px;
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 10px;
+  background: #11162b;
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: .01em;
+  box-shadow: 0 4px 14px rgba(0,0,0,.2);
+}
+
+.accommodation-room-count::before {
+  content: "\25A6";
+  color: #d4f477;
+  margin-right: 8px;
+}
+
+.section.shell:has(> .accommodation-filter-block) {
+  width: min(2000px, 90vw) !important;
+  max-width: none !important;
+}
+
+.accommodation-filter-block .accommodation-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 24px !important;
+}
+
+@media (max-width: 1199px) {
+  .accommodation-filter-block .accommodation-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 767px) {
+  .section.shell:has(> .accommodation-filter-block) {
+    width: calc(100% - 28px) !important;
+  }
+
+  .accommodation-filter-block .accommodation-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+.accommodation-illustration {
+  display: block;
+  width: 100%;
+  max-width: 480px;
+  height: auto;
+  margin-inline: auto;
+}
+
+.accommodation-illustration > g {
+  animation: house-reveal .5s ease-out both;
+}
+
+.house-structure { animation-delay: 0s !important; }
+.house-roof { animation-delay: .5s !important; }
+.house-rest { animation-delay: 1s !important; }
+.house-study { animation-delay: 1.4s !important; }
+.house-cook { animation-delay: 1.8s !important; }
+.house-live { animation-delay: 2.2s !important; }
+.house-labels { animation-delay: 2.6s !important; }
+
+@keyframes house-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .accommodation-illustration > g {
+    animation: none;
+  }
+}
+
+.accommodation-page-hero .shell {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) !important;
+  align-items: center;
+  column-gap: 40px !important;
+  row-gap: 16px !important;
+}
+
+.accommodation-page-hero .shell > div:first-child {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.accommodation-page-hero .shell > p {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.accommodation-hero-art {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  width: 100%;
+}
+
+@media (max-width: 900px) {
+  .accommodation-page-hero .shell {
+    grid-template-columns: 1fr !important;
+  }
+
+  .accommodation-hero-art {
+    grid-column: 1;
+    grid-row: 3;
+    max-width: 340px;
+    margin-inline: auto;
+  }
+}
