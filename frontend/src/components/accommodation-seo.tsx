@@ -1,18 +1,19 @@
 import type { Metadata } from "next";
-import type { Accommodation } from "@/lib/accommodations";
+import type { AccommodationDetail } from "@/lib/accommodations";
 import { siteConfig } from "@/lib/site";
 
 const groups = [
   { slug: "ealing-residence", name: "Ealing Residence" },
   { slug: "station-court-residence", name: "Station Court Residence" },
+  { slug: "aldgate-residence", name: "Aldgate Residence" },
   { slug: "disraeli-homestay", name: "Disraeli Homestay" },
 ];
 
-function parentFor(stay: Accommodation) {
+function parentFor(stay: AccommodationDetail) {
   return groups.find((group) => stay.slug.startsWith(`${group.slug}-`));
 }
 
-function isLondon(stay: Accommodation) {
+function isLondon(stay: AccommodationDetail) {
   return stay.city.trim().toLowerCase() === "london" &&
     stay.country.trim().toLowerCase() === "united kingdom";
 }
@@ -28,7 +29,7 @@ function concise(value: string, limit = 158) {
   return `${clean.slice(0, end > 0 ? end : limit - 1).replace(/[,:;.-]+$/, "")}\u2026`;
 }
 
-export function accommodationBreadcrumbs(stay: Accommodation) {
+export function accommodationBreadcrumbs(stay: AccommodationDetail) {
   const items = [{ name: "Accommodation", path: "/accommodation" }];
   if (isLondon(stay)) items.push({ name: "London", path: "/accommodation/london" });
   const parent = parentFor(stay);
@@ -37,7 +38,7 @@ export function accommodationBreadcrumbs(stay: Accommodation) {
   return items;
 }
 
-export function buildAccommodationMetadata(stay: Accommodation): Metadata {
+export function buildAccommodationMetadata(stay: AccommodationDetail): Metadata {
   const path = `/accommodation/${stay.slug}`;
   let title = `${stay.name} | Student Accommodation in ${stay.city}`;
   let description = concise(`${stay.name} in ${stay.city}. ${stay.description}`);
@@ -45,6 +46,13 @@ export function buildAccommodationMetadata(stay: Accommodation): Metadata {
   if (stay.slug === "ealing-residence") {
     title = "Ealing Residence | Student Accommodation in North Acton";
     description = "Explore Ealing Residence in North Acton, London. Compare furnished en-suite rooms and studios, gym, study spaces, weekly rates and tenancy options.";
+  } else if (stay.slug === "aldgate-residence") {
+    title = "Aldgate Residence | Student Studios in East London";
+    description = "Explore six studio types at Aldgate Residence in East London, with private kitchens and bathrooms, a gym and study areas. Published weekly rates from £541.";
+  } else if (parentFor(stay)?.slug === "aldgate-residence") {
+    const room = stay.name.replace(/^Aldgate Residence\s*-\s*/i, "");
+    title = `Aldgate Residence: ${room}`;
+    description = concise(`${room} at Aldgate Residence, East London. 17–18 m², private kitchen and bathroom. ${stay.priceCad === null ? "Price on request." : `Advertised 2027–2028 rate from £${stay.priceCad}/week.`}`);
   } else if (stay.slug === "station-court-residence") {
     title = "Station Court Residence | Student Accommodation in Tottenham";
     description = "Explore Station Court Residence in Tottenham, London. Compare three furnished en-suite room types and advertised 2027-2028 weekly rates from £255.";
@@ -89,7 +97,7 @@ export function buildAccommodationMetadata(stay: Accommodation): Metadata {
 }
 
 export function AccommodationStructuredData({ stay, description, images, address, grouped = false }: {
-  stay: Accommodation;
+  stay: AccommodationDetail;
   description: string;
   images: string[];
   address?: string;

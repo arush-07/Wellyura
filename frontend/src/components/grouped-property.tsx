@@ -8,13 +8,13 @@ import { accommodationBreadcrumbs, AccommodationStructuredData } from "@/compone
 import { PropertyGallery, type PropertyPhoto } from "@/components/property-gallery";
 import { PropertySectionNav } from "@/components/property-section-nav";
 import { formatAccommodationPrice } from "@/lib/accommodation-pricing";
-import type { Accommodation } from "@/lib/accommodations";
+import type { Accommodation, AccommodationDetail } from "@/lib/accommodations";
 
 function normalized(value: string) {
   return value.trim().toLowerCase().replace(/\s+/g, " ");
 }
 
-function getCommonAmenities(rooms: Accommodation[]) {
+function getCommonAmenities(rooms: AccommodationDetail[]) {
   const sets = rooms.map((room) => new Set(room.amenities.map(normalized)));
   const seen = new Set<string>();
   return (rooms[0]?.amenities ?? []).filter((amenity) => {
@@ -25,11 +25,11 @@ function getCommonAmenities(rooms: Accommodation[]) {
   });
 }
 
-function getPhotos(rooms: Accommodation[]): PropertyPhoto[] {
+function getPhotos(rooms: AccommodationDetail[]): PropertyPhoto[] {
   const result: PropertyPhoto[] = [];
   const seen = new Set<string>();
   // Use one cover from each room first, then the remaining photos.
-  const add = (room: Accommodation, src: string, index: number) => {
+  const add = (room: AccommodationDetail, src: string, index: number) => {
     if (!src || seen.has(src)) return;
     seen.add(src);
     result.push({ src, alt: `${room.name} in ${room.city} - photo ${index + 1}` });
@@ -53,7 +53,7 @@ function AmenityIcon({ name }: { name: string }) {
 
 export function GroupedProperty({ property, rooms, about, galleryPhotos, commonAmenities, address, rateNote, locationDetails }: {
   property: Accommodation;
-  rooms: Accommodation[];
+  rooms: AccommodationDetail[];
   about: string;
   galleryPhotos?: PropertyPhoto[];
   commonAmenities?: string[];
@@ -132,7 +132,7 @@ export function GroupedProperty({ property, rooms, about, galleryPhotos, commonA
                 {room.images[0] && <div className="grouped-room-image"><Image src={room.images[0]} alt={`${room.name} in ${room.city}`} fill sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw" /></div>}
                 <div className="grouped-room-content">
                   <h3>{room.name}</h3>
-                  <strong>{room.billingPeriod === "week" ? "From " : ""}{formatAccommodationPrice(room.priceCad, room.country)} / {room.billingPeriod}</strong>
+                  <strong>{room.priceCad === null ? "Price on request" : <>{room.billingPeriod === "week" ? "From " : ""}{formatAccommodationPrice(room.priceCad, room.country)} / {room.billingPeriod}</>}</strong>
                   <p>{room.description}</p>
                   <span className="button button-outline">View room details <ArrowRight size={15} aria-hidden="true" /></span>
                 </div>

@@ -1,5 +1,6 @@
 import { accommodations, type Accommodation } from "@/lib/accommodations";
 import { stationCourtRooms, stationCourtPhotos, stationCourtAmenities, stationCourtAbout, stationCourtCommute } from "@/lib/station-court-residence";
+import { aldgateRooms, aldgatePricedRooms, aldgatePhotos, aldgateAmenities, aldgateAbout, aldgateCommute } from "@/lib/aldgate-residence";
 import { ealingRooms, ealingCommonImages, ealingAmenities, ealingAbout, ealingCommute } from "@/lib/ealing-residence";
 
 export type AccommodationListing = Accommodation & {
@@ -52,10 +53,25 @@ export function getStationCourtProperty(): AccommodationListing {
   };
 }
 
+export function getAldgateProperty(): AccommodationListing {
+  return {
+    ...aldgatePricedRooms[0],
+    slug: "aldgate-residence",
+    name: "Aldgate Residence",
+    priceCad: Math.min(...aldgatePricedRooms.map((room) => room.priceCad)),
+    roomCount: aldgateRooms.length,
+    description: aldgateAbout,
+    amenities: aldgateAmenities,
+    images: aldgatePhotos.map((photo) => photo.src),
+    commute: aldgateCommute,
+  };
+}
+
 export function getGroupedAccommodation(slug: string): AccommodationListing | undefined {
   if (slug === "disraeli-homestay") return getDisraeliProperty();
   if (slug === "ealing-residence") return getEalingProperty();
   if (slug === "station-court-residence") return getStationCourtProperty();
+  if (slug === "aldgate-residence") return getAldgateProperty();
   return undefined;
 }
 
@@ -71,7 +87,9 @@ export function groupAccommodationListings(
         ? getEalingProperty()
         : stay.slug.startsWith("station-court-residence-")
           ? getStationCourtProperty()
-          : stay;
+          : stay.slug.startsWith("aldgate-residence-")
+            ? getAldgateProperty()
+            : stay;
 
     if (seen.has(property.slug)) return [];
 
