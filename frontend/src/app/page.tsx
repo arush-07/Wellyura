@@ -66,8 +66,15 @@ export default function HomePage() {
     .filter((programme) =>
       shouldIndexProgramme(programme.slug, programme.name),
     )
-    .slice(0, 6);
-  const featuredAccommodations = groupAccommodationListings(accommodations).slice(0, 4);
+    .slice(0, 8);
+  const featuredPropertyOrder = ["ealing-residence", "disraeli-homestay"];
+  const featuredRank = (slug: string) => {
+    const index = featuredPropertyOrder.indexOf(slug);
+    return index < 0 ? featuredPropertyOrder.length : index;
+  };
+  const featuredAccommodations = groupAccommodationListings(accommodations)
+    .sort((a, b) => featuredRank(a.slug) - featuredRank(b.slug))
+    .slice(0, 4);
 
   return (
     <>
@@ -295,16 +302,33 @@ export default function HomePage() {
 
       <section className="section shell home-referral-section">
         <div className="home-referral-card">
+          <div className="home-referral-copy">
           <span className="eyebrow">Refer & Earn</span>
           <h2>Help a friend find their home abroad.</h2>
           <p>
             Share Wellyura with friends looking for student accommodation
             and become eligible for rewards after a qualifying booking.
           </p>
-          <Link className="button button-dark" href="/refer-and-earn">
+          <Link className="button button-lime" href="/refer-and-earn">
             Start referring
             <ArrowRight size={17} aria-hidden="true" />
           </Link>
+          </div>
+          <svg className="home-referral-art" viewBox="0 0 280 230" fill="none" aria-hidden="true" focusable="false">
+            <circle cx="140" cy="115" r="92" stroke="#d4f477" strokeOpacity="0.55" strokeDasharray="4 7" />
+            <circle cx="140" cy="115" r="77" fill="#242d40" />
+            <g stroke="#d4f477" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+              <rect x="85" y="104" width="110" height="78" rx="6" fill="#303b50" />
+              <rect x="76" y="85" width="128" height="28" rx="5" fill="#d4f477" />
+              <path d="M128 86 V182 M152 86 V182" />
+              <path d="M140 85 C104 86 91 62 108 55 C122 49 135 70 140 85 C176 86 189 62 172 55 C158 49 145 70 140 85 Z" fill="#303b50" />
+              <path d="M128 87 V111 M152 87 V111" stroke="#11162b" />
+            </g>
+            <g stroke="#ff795b" strokeWidth="3" strokeLinecap="round">
+              <path d="M38 54 H56 M47 45 V63 M224 170 H242 M233 161 V179" />
+              <path d="M220 43 L225 48 M225 43 L220 48" />
+            </g>
+          </svg>
         </div>
       </section>
 
@@ -318,7 +342,7 @@ export default function HomePage() {
 
         <div className="country-grid">
           {countries
-            .slice(0, 6)
+            .slice(0, 8)
             .map((country, index) => (
               <CountryCard
                 country={country}

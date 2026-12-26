@@ -6192,3 +6192,269 @@ body:has(.property-gallery-dialog[open]) { overflow: hidden; }
   max-width: 30ch;
   text-wrap: balance;
 }
+
+/* Wellyura homepage compact layout v1 */
+/* The home-accommodation-section marker exists only on the homepage. */
+body:has(.home-accommodation-section) .section.shell,
+body:has(.home-accommodation-section) .hero-grid.shell,
+body:has(.home-accommodation-section) .decision-grid.shell,
+body:has(.home-accommodation-section) .ecosystem-grid.shell,
+body:has(.home-accommodation-section) .programmes-section > .shell {
+  width: min(1800px, 90vw) !important;
+  max-width: none !important;
+}
+body:has(.home-accommodation-section) .section.shell {
+  padding-block: clamp(40px, 4vw, 64px) !important;
+}
+body:has(.home-accommodation-section) .section-heading {
+  margin-bottom: clamp(22px, 2.5vw, 36px);
+}
+body:has(.home-accommodation-section) .section-heading h2 {
+  max-width: 1080px !important;
+}
+body:has(.home-accommodation-section) .section-heading p {
+  max-width: 780px;
+  margin-top: 14px;
+}
+body:has(.home-accommodation-section) .decision-section,
+body:has(.home-accommodation-section) .programmes-section,
+body:has(.home-accommodation-section) .ecosystem-section {
+  padding-block: clamp(42px, 4vw, 64px) !important;
+}
+body:has(.home-accommodation-section) .decision-grid,
+body:has(.home-accommodation-section) .ecosystem-grid {
+  min-height: 0;
+}
+body:has(.home-accommodation-section) .hero-grid > *,
+body:has(.home-accommodation-section) .country-grid > *,
+body:has(.home-accommodation-section) .university-grid > *,
+body:has(.home-accommodation-section) .programme-list > *,
+body:has(.home-accommodation-section) .accommodation-grid > * {
+  min-width: 0;
+}
+/* Keep existing hero artwork and its floating elements together. */
+@media (min-width: 1100px) {
+  body:has(.home-accommodation-section) .hero-grid {
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr) !important;
+    min-height: 0 !important;
+    padding-block: 52px 60px !important;
+    gap: clamp(36px, 4vw, 76px) !important;
+    align-items: center;
+  }
+  body:has(.home-accommodation-section) .hero-copy h1 {
+    max-width: 100% !important;
+    font-size: clamp(3.8rem, 5.1vw, 6.1rem) !important;
+    line-height: .96 !important;
+  }
+  body:has(.home-accommodation-section) .atlas-stage {
+    width: 100%;
+    max-width: 650px;
+    min-height: 520px;
+    justify-self: center;
+  }
+  body:has(.home-accommodation-section) .hero-search {
+    max-width: 760px;
+  }
+}
+@media (min-width: 1320px) {
+  body:has(.home-accommodation-section) .header-inner.shell {
+    width: min(1800px, 90vw) !important;
+    max-width: none !important;
+  }
+  body:has(.home-accommodation-section) .header-inner {
+    column-gap: clamp(16px, 2vw, 36px);
+  }
+  body:has(.home-accommodation-section) .desktop-nav {
+    gap: clamp(12px, 1.6vw, 32px);
+  }
+}
+/* Card size is based on available viewport width, not a fixed card width. */
+body:has(.home-accommodation-section) .home-accommodation-section .accommodation-grid,
+body:has(.home-accommodation-section) .country-grid,
+body:has(.home-accommodation-section) .university-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 20px !important;
+}
+body:has(.home-accommodation-section) .home-accommodation-section .accommodation-card {
+  height: 100%;
+  min-height: 0 !important;
+}
+body:has(.home-accommodation-section) .home-accommodation-section .university-card-image {
+  height: auto !important;
+  aspect-ratio: 16 / 10;
+  object-fit: cover !important;
+  transform: none !important;
+}
+body:has(.home-accommodation-section) .home-accommodation-section .university-card-content {
+  min-height: 0 !important;
+  flex: 1;
+  padding: 16px !important;
+  gap: 9px !important;
+}
+body:has(.home-accommodation-section) .home-accommodation-section .accommodation-card-tags {
+  flex-wrap: wrap;
+  margin-top: auto;
+  padding-top: 8px;
+}
+body:has(.home-accommodation-section) .country-grid .country-card {
+  min-height: 265px !important;
+  padding: 20px !important;
+  overflow-wrap: anywhere;
+}
+body:has(.home-accommodation-section) .country-grid .country-card h3 {
+  font-size: clamp(1.6rem, 2.2vw, 2.35rem);
+}
+body:has(.home-accommodation-section) .university-grid .university-card {
+  min-height: 340px !important;
+  padding: 18px !important;
+  overflow-wrap: anywhere;
+}
+body:has(.home-accommodation-section) .programme-list {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  gap: 16px !important;
+}
+body:has(.home-accommodation-section) .programme-list > * {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+body:has(.home-accommodation-section) .programme-list > * > * {
+  min-width: 0;
+}
+@media (min-width: 1440px) {
+  body:has(.home-accommodation-section) .home-accommodation-section .accommodation-grid,
+  body:has(.home-accommodation-section) .country-grid,
+  body:has(.home-accommodation-section) .university-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  }
+  body:has(.home-accommodation-section) .programme-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+/* Compact, high-contrast referral banner. */
+body:has(.home-accommodation-section) .section.home-referral-section {
+  padding-block: 20px 28px !important;
+}
+body:has(.home-accommodation-section) .home-referral-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(180px, 300px);
+  align-items: center;
+  gap: clamp(20px, 4vw, 64px);
+  background: var(--ink) !important;
+  color: #fff;
+  padding: clamp(24px, 3vw, 44px) !important;
+  border-color: transparent;
+}
+body:has(.home-accommodation-section) .home-referral-copy { min-width: 0; }
+body:has(.home-accommodation-section) .home-referral-card .eyebrow { color: var(--lime) !important; }
+body:has(.home-accommodation-section) .home-referral-card h2 {
+  color: #fff;
+  max-width: 1000px;
+  font-size: clamp(2rem, 3.2vw, 3.65rem);
+  line-height: 1.05;
+  margin: 12px 0;
+}
+body:has(.home-accommodation-section) .home-referral-card p {
+  color: #e0e2e9;
+  max-width: 840px;
+  margin-bottom: 18px;
+}
+body:has(.home-accommodation-section) .home-referral-art {
+  display: block;
+  width: 100%;
+  max-width: 280px;
+  height: auto;
+  justify-self: center;
+}
+@media (max-width: 767px) {
+  body:has(.home-accommodation-section) .section.shell,
+  body:has(.home-accommodation-section) .hero-grid.shell,
+  body:has(.home-accommodation-section) .decision-grid.shell,
+  body:has(.home-accommodation-section) .ecosystem-grid.shell,
+  body:has(.home-accommodation-section) .programmes-section > .shell {
+    width: calc(100% - 32px) !important;
+  }
+  body:has(.home-accommodation-section) .home-accommodation-section .accommodation-grid,
+  body:has(.home-accommodation-section) .country-grid,
+  body:has(.home-accommodation-section) .university-grid,
+  body:has(.home-accommodation-section) .programme-list {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 16px !important;
+  }
+  body:has(.home-accommodation-section) .home-referral-card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  body:has(.home-accommodation-section) .home-referral-art {
+    max-width: 180px;
+  }
+}
+
+/* Wider and more compact site footer */
+.site-footer {
+  padding-top: 48px !important;
+}
+
+.site-footer .shell {
+  width: min(1800px, 90vw) !important;
+  max-width: none !important;
+}
+
+.site-footer .footer-cta {
+  padding-block: 24px 42px !important;
+  gap: 32px;
+}
+
+.site-footer .footer-cta h2 {
+  max-width: 1050px !important;
+  font-size: clamp(2rem, 3.2vw, 3.8rem) !important;
+  line-height: 1.08;
+}
+
+.site-footer .footer-grid {
+  padding-block: 40px !important;
+  gap: 32px !important;
+}
+
+.site-footer .footer-bottom {
+  padding-block: 20px !important;
+}
+
+@media (max-width: 760px) {
+  .site-footer {
+    padding-top: 28px !important;
+  }
+
+  .site-footer .footer-cta {
+    display: flex !important;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .site-footer .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 24px !important;
+  }
+
+  .site-footer .footer-brand {
+    grid-column: 1 / -1;
+  }
+
+  .site-footer .footer-bottom {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+}
+
+/* Wider desktop navigation spacing */
+@media (min-width: 1600px) {
+  .site-header .desktop-nav {
+    gap: clamp(36px, 3vw, 60px) !important;
+  }
+}
+
+@media (min-width: 1280px) and (max-width: 1599px) {
+  .site-header .desktop-nav {
+    gap: 32px !important;
+  }
+}
