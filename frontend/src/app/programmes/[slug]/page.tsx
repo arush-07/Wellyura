@@ -4,6 +4,7 @@ import {
   shouldIndexProgramme,
 } from "@/lib/programme-seo";
 import { BreadcrumbStructuredData } from "@/components/breadcrumb-structured-data";
+import { programmeMetadata, programmeDescription, ProgrammeStructuredData, isLondonProgramme } from "@/components/programme-page-seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
@@ -46,31 +47,7 @@ export async function generateMetadata({
     };
   }
 
-  const university = getUniversity(programme.universitySlug);
-  const location = university
-    ? ` in ${university.city}, ${university.country}`
-    : "";
-
-  const indexable = shouldIndexProgramme(slug, programme.name);
-
-  return {
-    title: `${programme.name} at ${programme.universityName}`,
-    description: `Explore ${programme.name} at ${programme.universityName}${location}. Review ${programme.level.toLowerCase()} study details, intakes, requirements and available fee information.`,
-
-    alternates: {
-      canonical: `/programmes/${programme.slug}`,
-    },
-
-    robots: !indexable
-      ? {
-          index: false,
-          follow: true,
-        }
-      : {
-          index: true,
-          follow: true,
-        },
-  };
+  return programmeMetadata(programme, shouldIndexProgramme(slug, programme.name));
 }
 
 export default async function ProgrammePage({ params }: { params: Promise<{ slug: string }> }) {
@@ -87,6 +64,9 @@ export default async function ProgrammePage({ params }: { params: Promise<{ slug
 
   return (
     <>
+      {shouldIndexProgramme(slug, programme.name) && university && (
+        <ProgrammeStructuredData programme={programme} />
+      )}
       <BreadcrumbStructuredData
         items={[
           { name: "Programmes", path: "/programmes" },
@@ -101,7 +81,7 @@ export default async function ProgrammePage({ params }: { params: Promise<{ slug
             <div>
               <span className="eyebrow">{programme.subject} · {programme.level}</span>
               <h1>{programme.name}</h1>
-              <p>Review programme details, available fee information, requirements and intake dates, then confirm the latest information with the university before applying.</p>
+              <p>{programmeDescription(programme)} Confirm current fees, entry requirements and application dates with the university before applying.</p>
               <div className="entity-actions">
                 <Link className="button button-dark" href={`/universities/${programme.universitySlug}`}>View university <ArrowRight size={17} /></Link>
                 <Link className="button button-outline" href="/workspace">Save to study plan</Link>
@@ -175,6 +155,20 @@ export default async function ProgrammePage({ params }: { params: Promise<{ slug
             <p><BookOpen size={14} /> {programme.level}</p>
             <Link className="button button-lime" href={`/universities/${programme.universitySlug}`}>Explore university</Link>
           </div>
+          {university?.countrySlug && (
+            <div className="sidebar-card">
+              <h3>Study in {programme.country || university.country}</h3>
+              <p>Explore destination information and other study options in this country.</p>
+              <Link className="button button-outline" href={`/countries/${university.countrySlug}`}>Explore destination</Link>
+            </div>
+          )}
+          {isLondonProgramme(programme) && (
+            <div className="sidebar-card">
+              <h3>Student accommodation in London</h3>
+              <p>Compare London homestays, en-suite rooms and studios. Confirm travel times, availability and tenancy details before booking.</p>
+              <Link className="button button-outline" href="/accommodation/london">Explore London accommodation</Link>
+            </div>
+          )}
           <div className="sidebar-card source-box">
             <strong>Data verification notice</strong>
             <p>This programme was migrated from legacy seed data. All application decisions must use current official information.</p>

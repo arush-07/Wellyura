@@ -1,5 +1,6 @@
 import { CatalogIllustration } from "@/components/catalog-illustration";
 import type { Metadata } from "next";
+import { programmeSocialMetadata } from "@/components/programme-page-seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
@@ -43,21 +44,19 @@ export async function generateMetadata({
     q || country || subject || level,
   );
 
+  const title = page > 1 && !hasFilters
+    ? `Study Abroad Programmes - Page ${page}`
+    : "Study Abroad Programmes: Undergraduate & Postgraduate";
+  const description = page > 1 && !hasFilters
+    ? `Browse more study abroad programme listings by subject, degree level and destination on page ${page} of the Wellyura catalogue.`
+    : "Explore undergraduate and postgraduate study abroad programmes across universities and destinations worldwide. Compare subjects, levels and study options with Wellyura.";
+  const canonical = page > 1 && !hasFilters ? `/programmes?page=${page}` : "/programmes";
+
   return {
-    title:
-      page > 1 && !hasFilters
-        ? `Study Abroad Programmes - Page ${page}`
-        : "Study Abroad Programmes: Undergraduate & Postgraduate",
-
-    description:
-      "Explore undergraduate and postgraduate study abroad programmes across universities and destinations worldwide. Compare subjects, levels and study options with Wellyura.",
-
-    alternates: {
-      canonical:
-        page > 1 && !hasFilters
-          ? `/programmes?page=${page}`
-          : "/programmes",
-    },
+    title,
+    description,
+    alternates: { canonical },
+    ...programmeSocialMetadata(title, description, canonical),
 
     robots: hasFilters
       ? {
@@ -416,4 +415,3 @@ export default async function ProgrammesPage({
     </>
   );
 }
-
