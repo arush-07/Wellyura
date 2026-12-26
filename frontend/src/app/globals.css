@@ -6087,3 +6087,82 @@ body:has(.property-gallery-dialog[open]) { overflow: hidden; }
 .grouped-property-location {
   flex-wrap: wrap;
 }
+/* Wellyura catalogue hero illustrations - scoped to the three catalogue pages. */
+.shell.catalog-hero-shell {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr) !important;
+  align-items: center;
+  column-gap: clamp(20px, 3vw, 40px) !important;
+  row-gap: 16px !important;
+}
+.shell.catalog-hero-shell > * {
+  min-width: 0;
+  grid-column: 1 / -1;
+}
+.shell.catalog-hero-shell > [data-catalog-copy="heading"] {
+  grid-column: 1;
+  grid-row: 1;
+  align-self: end;
+}
+.shell.catalog-hero-shell > [data-catalog-copy="description"] {
+  grid-column: 1;
+  grid-row: 2;
+  align-self: start;
+}
+.shell.catalog-hero-shell > .catalog-hero-visual {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: center;
+  width: 100%;
+  max-width: none !important;
+  margin: 0;
+}
+.shell.catalog-hero-shell.catalog-hero-single-copy > [data-catalog-copy="heading"] {
+  align-self: center;
+}
+.shell.catalog-hero-shell.catalog-hero-single-copy > .catalog-hero-visual {
+  grid-row: 1;
+}
+.catalog-illustration {
+  display: block;
+  width: 100%;
+  max-width: 540px;
+  height: auto;
+  margin-inline: auto;
+  overflow: visible;
+}
+.catalog-art-stage {
+  animation: catalog-art-reveal .5s ease-out both;
+}
+.catalog-art-step-1 { animation-delay: 0s; }
+.catalog-art-step-2 { animation-delay: .5s; }
+.catalog-art-step-3 { animation-delay: 1s; }
+.catalog-art-step-4 { animation-delay: 1.55s; }
+.catalog-art-step-5 { animation-delay: 2s; }
+.catalog-art-step-6 { animation-delay: 2.6s; }
+@keyframes catalog-art-reveal {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (max-width: 900px) {
+  .shell.catalog-hero-shell {
+    grid-template-columns: minmax(0, 1fr) !important;
+    row-gap: 14px !important;
+  }
+  .shell.catalog-hero-shell > [data-catalog-copy="heading"],
+  .shell.catalog-hero-shell > [data-catalog-copy="description"] {
+    grid-column: 1;
+  }
+  .shell.catalog-hero-shell > .catalog-hero-visual {
+    grid-column: 1;
+    grid-row: 3;
+    max-width: 400px !important;
+    margin-inline: auto;
+  }
+  .shell.catalog-hero-shell.catalog-hero-single-copy > .catalog-hero-visual {
+    grid-row: 2;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .catalog-art-stage { animation: none; }
+}

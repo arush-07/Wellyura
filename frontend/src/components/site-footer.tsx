@@ -49,7 +49,7 @@ export function SiteFooter() {
       </div>
       <div className="shell footer-grid">
         <div className="footer-brand">
-          <BrandMark />
+          <BrandMark light />
           <p>A modern global study platform for students, institutions and trusted education partners.</p>
           <span className="data-note">Legacy catalogue values are being reverified for v2.</span>
         </div>

@@ -1,4 +1,5 @@
-﻿import type { Metadata } from "next";
+﻿import { CatalogIllustration } from "@/components/catalog-illustration";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
@@ -142,8 +143,8 @@ export default async function ProgrammesPage({
   return (
     <>
       <section className="page-hero">
-        <div className="shell page-hero-grid">
-          <div>
+        <div className="shell page-hero-grid catalog-hero-shell">
+          <div data-catalog-copy="heading">
             <span className="eyebrow">
               Programme catalogue
             </span>
@@ -155,12 +156,15 @@ export default async function ProgrammesPage({
             </h1>
           </div>
 
-          <div>
+          <div data-catalog-copy="description">
             <p>
               Compare programmes by subject, degree
               level, destination, duration and available
               legacy fee context.
             </p>
+          </div>
+          <div className="catalog-hero-visual">
+            <CatalogIllustration kind="programmes" />
           </div>
         </div>
       </section>

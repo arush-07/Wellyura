@@ -1,3 +1,4 @@
+import { CatalogIllustration } from "@/components/catalog-illustration";
 import type { Metadata } from "next";
 import { UniversityCard } from "@/components/university-card";
 import { UniversitySearchForm } from "@/components/university-search-form";
@@ -43,8 +44,8 @@ export default async function UniversitiesPage({ searchParams }: { searchParams:
   return (
     <>
       <section className="page-hero">
-        <div className="shell page-hero-grid">
-          <div>
+        <div className="shell page-hero-grid catalog-hero-shell">
+          <div data-catalog-copy="heading">
             <span className="eyebrow">University catalogue</span>
             <h1>
               Explore universities
@@ -52,8 +53,11 @@ export default async function UniversitiesPage({ searchParams }: { searchParams:
               <em>abroad.</em>
             </h1>
           </div>
-          <div>
+          <div data-catalog-copy="description">
             <p>Browse institutions with programme depth, location, intake and funding context visible from the beginning.</p>
+          </div>
+          <div className="catalog-hero-visual">
+            <CatalogIllustration kind="universities" />
           </div>
         </div>
       </section>

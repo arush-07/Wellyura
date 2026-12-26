@@ -1,3 +1,4 @@
+import { CatalogIllustration } from "@/components/catalog-illustration";
 import type { Metadata } from "next";
 import { Building2, Globe2, GraduationCap } from "lucide-react";
 import { CountryCard } from "@/components/country-card";
@@ -16,15 +17,18 @@ export default function CountriesPage() {
   return (
     <>
       <section className="page-hero destination-page-hero">
-        <div className="shell page-hero-grid">
-          <div><span className="eyebrow">Study destinations</span><h1>Explore study abroad<br /><em>destinations.</em></h1></div>
-          <div>
+        <div className="shell page-hero-grid catalog-hero-shell">
+          <div data-catalog-copy="heading"><span className="eyebrow">Study destinations</span><h1>Explore study abroad<br /><em>destinations.</em></h1></div>
+          <div data-catalog-copy="description">
             <p>Explore destinations through programmes, institutions, cities and real decision context—not just rankings or postcard impressions.</p>
             <div className="destination-proof">
               <span><Globe2 size={17} /><strong>{countries.length}</strong> countries</span>
               <span><Building2 size={17} /><strong>{institutionTotal}</strong> institutions</span>
               <span><GraduationCap size={17} /><strong>{programmeTotal.toLocaleString()}</strong> programmes</span>
             </div>
+          </div>
+          <div className="catalog-hero-visual">
+            <CatalogIllustration kind="countries" />
           </div>
         </div>
       </section>
