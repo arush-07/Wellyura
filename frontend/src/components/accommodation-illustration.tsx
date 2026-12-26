@@ -1,8 +1,8 @@
-﻿export function AccommodationIllustration() {
+export function AccommodationIllustration() {
   return (
     <svg
       className="accommodation-illustration"
-      viewBox="0 0 360 310"
+      viewBox="-15 0 390 330"
       role="img"
       aria-label="A student home with spaces to rest, study, cook and live"
     >
@@ -11,7 +11,7 @@
 
       <g className="house-structure">
         <path d="M98 114 L180 45 L262 114 V247 H98 Z" fill="#fffaf1" stroke="#11162b" strokeWidth="2.5" />
-        <path d="M98 180 H262 M180 119 V247" stroke="#11162b" strokeWidth="2" />
+        <path d="M98 119 H262 M98 180 H262 M180 119 V247" stroke="#11162b" strokeWidth="2" />
         <path d="M85 247 H275" stroke="#11162b" strokeWidth="3" strokeLinecap="round" />
       </g>
 
@@ -48,16 +48,16 @@
 
       <g className="house-labels">
         <g stroke="#92948d" strokeDasharray="3 4" fill="none">
-          <path d="M98 148 H47 V125 M262 148 H312 V125 M98 218 H47 V239 M262 218 H312 V239" />
+          <path d="M98 148 H24 V125 M262 148 H336 V125 M98 218 H47 V239 M262 218 H312 V239" />
         </g>
         <g fill="#11162b" fontSize="11" fontWeight="700" letterSpacing="1.5" textAnchor="middle">
-          <text x="47" y="116">REST</text>
-          <text x="312" y="116">STUDY</text>
+          <text x="24" y="116">REST</text>
+          <text x="336" y="116">STUDY</text>
           <text x="47" y="252">COOK</text>
           <text x="312" y="252">LIVE</text>
         </g>
-        <path d="M165 268 H195" stroke="#f46b49" strokeWidth="3" strokeLinecap="round" />
-        <text x="180" y="291" textAnchor="middle" fontSize="11" fontWeight="700" letterSpacing="2.5" fill="#11162b">MORE THAN A ROOM.</text>
+        <path d="M165 293 H195" stroke="#f46b49" strokeWidth="3" strokeLinecap="round" />
+        <text x="180" y="315" textAnchor="middle" fontSize="11" fontWeight="700" letterSpacing="2.5" fill="#11162b">MORE THAN A ROOM.</text>
       </g>
     </svg>
   );

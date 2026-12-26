@@ -246,7 +246,7 @@ export const accommodations: Accommodation[] = [
 
   {
     slug: "disraeli-homestay-room-7",
-    name: "Disraeli Homestay Room 7",
+    name: "Disraeli Homestay - Room 6",
     type: "Homestay",
     city: "London",
     country: "United Kingdom",
