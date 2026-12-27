@@ -1,4 +1,5 @@
 export const programmeFacultyRedirects: Record<string, string> = {
+  "volgograd-state-medical-university-russia--residency-in-pediatrics--8": "volgograd-state-medical-university-russia--residency-in-pediatrics--18",
   "mari-state-university-russia--biology-biochemistry-and-molecular-biology--8": "mari-state-university-russia--biology-biochemistry-and-molecular-biology--18",
   "mari-state-university-russia--chemistry-environmental-chemistry-chemical-expertise-and-environmental-safety--6": "mari-state-university-russia--chemistry-environmental-chemistry-chemical-expertise-and-environmental-safety--16",
   "mari-state-university-russia--ecology-and-natural-resources-management-general-ecology--7": "mari-state-university-russia--ecology-and-natural-resources-management-general-ecology--17",
