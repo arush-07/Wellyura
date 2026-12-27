@@ -1,4 +1,5 @@
 export const programmeFacultyRedirects: Record<string, string> = {
+  "nanyang-academy-of-fine-arts-singapore--diploma-in-fine-art--1": "nanyang-academy-of-fine-arts-singapore--diploma-in-fine-art--11",
   "university-of-california-davis--bs-civil-engineering--3": "university-of-california-davis--bs-civil-engineering--13",
   "university-of-california-davis--ms-computer-science--6": "university-of-california-davis--ms-computer-science--16",
   "volgograd-state-medical-university-russia--residency-in-pediatrics--8": "volgograd-state-medical-university-russia--residency-in-pediatrics--18",
