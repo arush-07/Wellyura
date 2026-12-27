@@ -7,7 +7,7 @@ import { CountryFlag } from "@/components/country-flag";
 import { ProgrammeCard } from "@/components/programme-card";
 import { SectionHeading } from "@/components/section-heading";
 import { UniversityCard } from "@/components/university-card";
-import { getCountry, programmes, universities } from "@/lib/catalog";
+import { getCountry, publicProgrammes, universities } from "@/lib/catalog";
 
 
 export async function generateMetadata({
@@ -36,7 +36,7 @@ export default async function CountryPage({ params }: { params: Promise<{ slug: 
   const country = getCountry(slug);
   if (!country) notFound();
   const countryUniversities = universities.filter((row) => row.countrySlug === country.slug).slice(0, 12);
-  const countryProgrammes = programmes.filter((row) => row.countrySlug === country.slug).slice(0, 10);
+  const countryProgrammes = publicProgrammes.filter((row) => row.countrySlug === country.slug).slice(0, 10);
 
   return (
     <>

@@ -21,14 +21,11 @@ export const programmeRedirects: Record<string, string> = {
   "uc-berkeley--mba-haas-school-of-business--13":
     "uc-berkeley--mba-haas-school-of-business--7",
 
-  "harvard-university--core-program-structure--14":
-    "harvard-university--core-program-structure--12",
 
-  "harvard-university--application-deadlines--24":
-    "harvard-university--application-deadlines--22",
 
-  "harvard-university--application-timeline--32":
-    "harvard-university--application-timeline--26",
+
+
+
 
   "cornell-university--psychology--17":
     "cornell-university--psychology--7",
@@ -77,6 +74,8 @@ export function isClearlyNonProgrammeName(name: string) {
   }
 
   const badPatterns = [
+    // Imported document headings, not academic programme names.
+    /^(?:important notes|scholarships\s*(?:&|and)\s*financial support|core program structure|application deadlines|application timeline)$/i,
     /^application process(?:\s*\(brief\))?$/i,
     /^most popular courses among indian students$/i,
     /^\d+(?:\.\d+)?%\s+/i,

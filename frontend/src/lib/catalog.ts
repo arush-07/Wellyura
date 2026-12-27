@@ -1,4 +1,4 @@
-import { shouldIndexProgrammeSlug } from "@/lib/programme-seo";
+import { shouldIndexProgramme } from "@/lib/programme-seo";
 import catalogJson from "@/data/catalog.json";
 
 export type Country = {
@@ -91,6 +91,8 @@ export const catalog = catalogJson as Catalog;
 
 export const universities = catalog.universities;
 export const programmes = catalog.programmes;
+// Raw records remain available for legacy URLs and existing saved references.
+export const publicProgrammes = programmes.filter((programme) => shouldIndexProgramme(programme.slug, programme.name));
 export const countries = catalog.countries;
 export const subjects = catalog.subjects;
 
@@ -107,7 +109,7 @@ export function getCountry(slug: string) {
 }
 
 export function getUniversityProgrammes(universityId: string, limit?: number) {
-  const rows = programmes.filter((programme) => programme.universityId === universityId);
+  const rows = publicProgrammes.filter((programme) => programme.universityId === universityId);
   return typeof limit === "number" ? rows.slice(0, limit) : rows;
 }
 
@@ -150,8 +152,7 @@ export function searchProgrammes(input: {
   limit?: number;
 }) {
   const query = input.query?.trim().toLowerCase() ?? "";
-  const rows = programmes.filter((programme) => {
-    if (!shouldIndexProgrammeSlug(programme.slug)) return false;
+  const rows = publicProgrammes.filter((programme) => {
 
     const searchable = [
       programme.name,
@@ -185,8 +186,7 @@ export function topUniversities(limit = 6) {
 }
 
 export function topProgrammes(limit = 8) {
-  return programmes
-    .filter((programme) => shouldIndexProgrammeSlug(programme.slug))
+  return publicProgrammes
     .filter((programme) => programme.annualFeeCad || programme.requirements.length > 0)
     .slice(0, limit);
 }
