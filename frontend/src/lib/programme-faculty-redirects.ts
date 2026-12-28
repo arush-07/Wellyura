@@ -1,4 +1,7 @@
 export const programmeFacultyRedirects: Record<string, string> = {
+  "caltech--bs-chemical-engineering--5": "caltech--bs-chemical-engineering--15",
+  "university-of-massachusetts-amherst--ms-computer-science--6": "university-of-massachusetts-amherst--ms-computer-science--16",
+  "volgograd-state-medical-university-russia--residency-in-general-medicine-internal-medicine--6": "volgograd-state-medical-university-russia--residency-in-general-medicine-internal-medicine--16",
   "nanyang-academy-of-fine-arts-singapore--diploma-in-fine-art--1": "nanyang-academy-of-fine-arts-singapore--diploma-in-fine-art--11",
   "university-of-california-davis--bs-civil-engineering--3": "university-of-california-davis--bs-civil-engineering--13",
   "university-of-california-davis--ms-computer-science--6": "university-of-california-davis--ms-computer-science--16",
